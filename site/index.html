@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Heathrow Andrews builds local-first AI agent infrastructure, desktop control planes, and open-source developer tools in Portland, Oregon.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="Heathrow Andrews | Local-First AI Systems">
+  <meta property="og:description" content="Interactive six-channel portfolio and open-source showcase: Owner's Desk, Soil MCP, Usage HUD, and cc-tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heathrowandrews.dev">
+  <title>Heathrow Andrews | Local-First AI Systems</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner" id="headerInner">
+      <a class="brand" href="#signal" data-go="signal" aria-label="Heathrow Andrews home">
+        <span class="brand-mark" aria-hidden="true">H·A</span>
+        <span class="brand-domain">heathrowandrews.dev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menuButton"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#signal" data-go="signal" aria-current="page">01 Signal</a></li>
+          <li><a href="#ecosystem" data-go="ecosystem">02 Ecosystem</a></li>
+          <li><a href="#soil-lab" data-go="soil-lab">03 Soil Lab</a></li>
+          <li><a href="#open-source" data-go="open-source">04 Open Source</a></li>
+          <li><a href="#process" data-go="process">05 Process</a></li>
+          <li><a href="#connect" data-go="connect">06 Connect</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="ctrl-btn" id="motionToggle" type="button">Pause motion</button>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Switch color theme">Light</button>
+        <button class="ctrl-btn ctrl-accent" id="terminalTrigger" type="button" command="show-modal" commandfor="terminalDialog">Terminal</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" class="stage">
+    <!-- 01 SIGNAL -->
+    <section class="channel active" id="signal" data-channel="signal" data-index="0" aria-labelledby="signal-heading">
+      <div class="channel-inner signal-layout">
+        <div class="signal-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Portland, Oregon · Local-First Systems</p>
+          <h1 id="signal-heading" tabindex="-1" class="hero-title">
+            Heathrow Andrews<br>
+            <span class="accent-text">AI systems you own.</span>
+          </h1>
+          <p class="hero-lead">
+            I design local-first agent desktops, sourced SQLite memory servers, and open-source control tools.
+            Every risky step stops at a clear human gate.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-go="ecosystem">Explore Ecosystem</button>
+            <button class="btn btn-secondary" type="button" data-go="soil-lab">Try Soil Lab</button>
+            <a class="btn btn-ghost" href="https://github.com/heathrowandrews" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="stat-grid" aria-label="Ecosystem summary">
+            <div class="stat-card">
+              <span class="stat-val">5</span>
+              <span class="stat-label">Public repos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val">0</span>
+              <span class="stat-label">Cloud lock-in</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val">Stdlib</span>
+              <span class="stat-label">Python core</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val">100%</span>
+              <span class="stat-label">Local data</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbital-panel" aria-label="Interactive ecosystem constellation">
+          <div class="orbital-head">
+            <span class="mono-label">SYSTEM CONSTELLATION</span>
+            <span class="mono-badge" id="orbitalHint">Select a node</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="orbitalCanvas" width="520" height="420" aria-label="Interactive map of Owner's Desk, Soil MCP, Usage HUD, Work Copies, and Human Gate"></canvas>
+            <div class="orbital-nodes" role="group" aria-label="Constellation shortcuts">
+              <button type="button" class="orb-chip" data-node="desk">Owner's Desk</button>
+              <button type="button" class="orb-chip" data-node="soil">Soil MCP</button>
+              <button type="button" class="orb-chip" data-node="hud">Usage HUD</button>
+              <button type="button" class="orb-chip" data-node="copy">Work Copies</button>
+              <button type="button" class="orb-chip chip-gate" data-node="gate">Human Gate</button>
+            </div>
+          </div>
+          <div class="orbital-detail" id="orbitalDetail">
+            <b id="orbTitle">Owner's Desk</b>
+            <p id="orbDesc">Local XP-style control plane with an approval inbox, notes, and framed agent workspaces.</p>
+            <button class="text-link" type="button" id="orbJump" data-go="open-source">Inspect repo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ECOSYSTEM -->
+    <section class="channel" id="ecosystem" data-channel="ecosystem" data-index="1" hidden aria-labelledby="eco-heading">
+      <div class="channel-inner">
+        <div class="channel-head">
+          <div>
+            <p class="eyebrow">Architecture · Live Flow</p>
+            <h2 id="eco-heading" tabindex="-1" class="channel-title">How the ecosystem runs</h2>
+          </div>
+          <div class="sim-controls" role="group" aria-label="Job simulation scenario">
+            <button type="button" class="seg-btn active" data-sim="fix">Safe bug fix</button>
+            <button type="button" class="seg-btn" data-sim="launch">Public launch</button>
+            <button type="button" class="seg-btn" data-sim="secret">Secret attempt</button>
+            <button type="button" class="btn btn-primary btn-sm" id="runSimBtn">Run simulation</button>
+          </div>
+        </div>
+
+        <div class="eco-grid">
+          <div class="eco-map-card">
+            <svg id="ecoSvg" class="eco-svg" viewBox="0 0 820 340" role="img" aria-label="Interactive architecture flow diagram">
+              <defs>
+                <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+                  <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                </filter>
+              </defs>
+              <!-- Connectors -->
+              <path id="edge-req-soil" class="eco-edge" d="M 145 120 L 210 120"></path>
+              <path id="edge-soil-copy" class="eco-edge" d="M 330 120 L 395 120"></path>
+              <path id="edge-copy-test" class="eco-edge" d="M 515 120 L 580 120"></path>
+              <path id="edge-test-gate" class="eco-edge" d="M 640 155 L 640 215"></path>
+              <path id="edge-gate-ship" class="eco-edge" d="M 580 250 L 455 250"></path>
+              <path id="edge-desk-soil" class="eco-edge eco-edge-dim" d="M 270 215 L 270 155"></path>
+              <path id="edge-hud-copy" class="eco-edge eco-edge-dim" d="M 145 250 L 210 250"></path>
+              <circle id="simPacket" cx="85" cy="120" r="7" class="sim-packet" opacity="0"></circle>
+
+              <!-- Nodes -->
+              <g class="eco-node selected" data-eco="request" transform="translate(25,85)">
+                <rect width="120" height="70" rx="10"></rect>
+                <text x="60" y="30" class="node-kicker">01 INPUT</text>
+                <text x="60" y="50" class="node-label">Request</text>
+              </g>
+              <g class="eco-node" data-eco="soil" transform="translate(210,85)">
+                <rect width="120" height="70" rx="10"></rect>
+                <text x="60" y="30" class="node-kicker">02 MEMORY</text>
+                <text x="60" y="50" class="node-label">Soil MCP</text>
+              </g>
+              <g class="eco-node" data-eco="copy" transform="translate(395,85)">
+                <rect width="120" height="70" rx="10"></rect>
+                <text x="60" y="30" class="node-kicker">03 SANDBOX</text>
+                <text x="60" y="50" class="node-label">Work Copy</text>
+              </g>
+              <g class="eco-node" data-eco="tests" transform="translate(580,85)">
+                <rect width="140" height="70" rx="10"></rect>
+                <text x="70" y="30" class="node-kicker">04 VERIFY</text>
+                <text x="70" y="50" class="node-label">Tests + Guard</text>
+              </g>
+              <g class="eco-node eco-node-gate" data-eco="gate" transform="translate(580,215)">
+                <rect width="140" height="70" rx="10"></rect>
+                <text x="70" y="30" class="node-kicker">05 APPROVAL</text>
+                <text x="70" y="50" class="node-label">Human Gate</text>
+              </g>
+              <g class="eco-node" data-eco="ship" transform="translate(335,215)">
+                <rect width="120" height="70" rx="10"></rect>
+                <text x="60" y="30" class="node-kicker">06 OUTPUT</text>
+                <text x="60" y="50" class="node-label">Shipped</text>
+              </g>
+              <g class="eco-node" data-eco="desk" transform="translate(210,215)">
+                <rect width="105" height="70" rx="10"></rect>
+                <text x="52" y="30" class="node-kicker">SHELL</text>
+                <text x="52" y="50" class="node-label">Desk UI</text>
+              </g>
+              <g class="eco-node" data-eco="hud" transform="translate(25,215)">
+                <rect width="120" height="70" rx="10"></rect>
+                <text x="60" y="30" class="node-kicker">METER</text>
+                <text x="60" y="50" class="node-label">Usage HUD</text>
+              </g>
+            </svg>
+            <div class="sim-log" id="simLog" aria-live="polite">
+              <span class="sim-pill">Ready</span>
+              <span id="simMessage">Select a scenario and run the simulation to trace the approval path.</span>
+            </div>
+          </div>
+
+          <aside class="inspector-card" aria-label="Selected system node">
+            <span class="mono-label" id="ecoKind">01 INPUT</span>
+            <h3 id="ecoTitle">Request</h3>
+            <p id="ecoDesc">Every build starts as one scoped request with a plain goal, owned file list, and testable done line.</p>
+            <ul class="detail-list" id="ecoBullets">
+              <li>Keeps builder scope narrow</li>
+              <li>Tracks state from Asked to Shipped</li>
+              <li>Stores receipts on the local host</li>
+            </ul>
+            <div class="inspector-meta">
+              <span class="chip" id="ecoTech">JSON + CLI</span>
+              <span class="chip chip-ok" id="ecoTrust">Loopback</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 SOIL LAB -->
+    <section class="channel" id="soil-lab" data-channel="soil-lab" data-index="2" hidden aria-labelledby="soil-heading">
+      <div class="channel-inner">
+        <div class="channel-head">
+          <div>
+            <p class="eyebrow">Interactive Sandbox · Soil MCP</p>
+            <h2 id="soil-heading" tabindex="-1" class="channel-title">Try Soil in your browser</h2>
+          </div>
+          <div class="soil-meta-bar">
+            <div class="role-switch" role="group" aria-label="Active seat role">
+              <button type="button" class="seg-btn active" data-role="collaborator">Collaborator</button>
+              <button type="button" class="seg-btn" data-role="reader">Reader</button>
+            </div>
+            <div class="cap-meter" aria-label="Daily save allowance">
+              <span id="soilCapText">6 / 200 saves</span>
+              <div class="meter-track"><i id="soilCapBar" style="width: 3%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="soil-grid">
+          <div class="soil-panel">
+            <div class="soil-search-row">
+              <label for="soilQuery" class="sr-only">Search sample memories</label>
+              <input id="soilQuery" type="search" placeholder="Search with BM25 (try: sqlite, secret, gate, copy)">
+              <select id="soilKindFilter" aria-label="Filter memory kind">
+                <option value="all">All kinds</option>
+                <option value="fact">fact</option>
+                <option value="decision">decision</option>
+                <option value="procedure">procedure</option>
+                <option value="preference">preference</option>
+              </select>
+            </div>
+            <div class="soil-list" id="soilList" aria-live="polite"></div>
+          </div>
+
+          <div class="soil-panel soil-write-panel">
+            <div class="panel-header">
+              <span class="mono-label">SIMULATE save_memory</span>
+              <span class="mono-badge" id="soilRoleBadge">Write enabled</span>
+            </div>
+            <form id="soilForm" class="soil-form" novalidate>
+              <label>
+                <span>Memory key</span>
+                <input id="memKey" type="text" placeholder="e.g. deploy.rule" value="deploy.rule" maxlength="80">
+              </label>
+              <label>
+                <span>Kind</span>
+                <select id="memKind">
+                  <option value="decision">decision</option>
+                  <option value="fact">fact</option>
+                  <option value="procedure">procedure</option>
+                  <option value="preference">preference</option>
+                </select>
+              </label>
+              <label>
+                <span>Text</span>
+                <textarea id="memText" rows="3" placeholder="Write a short sourced note...">Always verify desktop and phone screenshots before deploy.</textarea>
+              </label>
+              <div class="soil-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="soilSaveBtn">Save memory</button>
+                <button type="button" class="btn btn-danger btn-sm" id="soilSecretBtn">Test secret guard</button>
+              </div>
+              <div class="soil-result" id="soilResult" role="status" aria-live="polite">
+                Local sandbox only. Nothing leaves your browser.
+              </div>
+            </form>
+            <div class="quickstart-box">
+              <span class="mono-label">RUN REAL SOIL LOCALLY</span>
+              <div class="code-line">
+                <code id="soilCmd">git clone https://github.com/heathrowandrews/soil.git &amp;&amp; python3 soil/soil.py demo</code>
+                <button type="button" class="copy-btn" data-copy-target="soilCmd">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 OPEN SOURCE -->
+    <section class="channel" id="open-source" data-channel="open-source" data-index="3" hidden aria-labelledby="oss-heading">
+      <div class="channel-inner">
+        <div class="channel-head">
+          <div>
+            <p class="eyebrow">Public Repositories · MIT First</p>
+            <h2 id="oss-heading" tabindex="-1" class="channel-title">Open-source ecosystem</h2>
+          </div>
+          <div class="tab-bar" role="tablist" aria-label="Repository categories">
+            <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" data-cat="all">All (5)</button>
+            <button type="button" role="tab" id="tab-infra" aria-selected="false" tabindex="-1" data-cat="infra">Agent Infra</button>
+            <button type="button" role="tab" id="tab-desktop" aria-selected="false" tabindex="-1" data-cat="desktop">Desktop Apps</button>
+            <button type="button" role="tab" id="tab-cli" aria-selected="false" tabindex="-1" data-cat="cli">CLI Tools</button>
+          </div>
+        </div>
+
+        <div class="tab-panels">
+          <div role="tabpanel" id="panel-all" aria-labelledby="tab-all" tabindex="0">
+            <div class="repo-grid" id="repoGridAll"></div>
+          </div>
+          <div role="tabpanel" id="panel-infra" aria-labelledby="tab-infra" hidden="until-found">
+            <div class="repo-grid" id="repoGridInfra"></div>
+          </div>
+          <div role="tabpanel" id="panel-desktop" aria-labelledby="tab-desktop" hidden="until-found">
+            <div class="repo-grid" id="repoGridDesktop"></div>
+          </div>
+          <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden="until-found">
+            <div class="repo-grid" id="repoGridCli"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PROCESS -->
+    <section class="channel" id="process" data-channel="process" data-index="4" hidden aria-labelledby="proc-heading">
+      <div class="channel-inner">
+        <div class="channel-head">
+          <div>
+            <p class="eyebrow">Operating Discipline</p>
+            <h2 id="proc-heading" tabindex="-1" class="channel-title">Five rules that keep agents safe</h2>
+          </div>
+          <span class="mono-badge" id="procCounter">Step 01 / 05</span>
+        </div>
+
+        <div class="proc-rail" role="tablist" aria-label="Process steps">
+          <div class="proc-track"><i id="procFill"></i></div>
+          <button type="button" role="tab" class="proc-stop" aria-selected="true" tabindex="0" data-step="0"><span>01</span><b>Work Copy</b></button>
+          <button type="button" role="tab" class="proc-stop" aria-selected="false" tabindex="-1" data-step="1"><span>02</span><b>Evidence</b></button>
+          <button type="button" role="tab" class="proc-stop" aria-selected="false" tabindex="-1" data-step="2"><span>03</span><b>Visual Proof</b></button>
+          <button type="button" role="tab" class="proc-stop" aria-selected="false" tabindex="-1" data-step="3"><span>04</span><b>Open Source</b></button>
+          <button type="button" role="tab" class="proc-stop" aria-selected="false" tabindex="-1" data-step="4"><span>05</span><b>Human Gate</b></button>
+        </div>
+
+        <div class="proc-card" id="procStage" role="tabpanel" tabindex="0">
+          <div class="proc-main">
+            <span class="mono-label" id="procKicker">STEP 01 · ISOLATION</span>
+            <h3 id="procTitle">Edit in a copy, never live</h3>
+            <p id="procCopy">Agents never modify running folders directly. Every change lives inside a disposable copy until automated checks pass and the diff is clean.</p>
+          </div>
+          <div class="proc-metrics" id="procMetrics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 CONNECT -->
+    <section class="channel" id="connect" data-channel="connect" data-index="5" hidden aria-labelledby="conn-heading">
+      <div class="channel-inner connect-layout">
+        <div class="connect-hero">
+          <p class="eyebrow">Unified Presence</p>
+          <h2 id="conn-heading" tabindex="-1" class="channel-title">Build with the stack</h2>
+          <p class="hero-lead">
+            Clone the repositories, test Soil locally, or reach out about practical business systems and open-source work.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" command="show-modal" commandfor="terminalDialog">Open command terminal</button>
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-copy="heathrow@bloomsystems.net">Copy email</button>
+          </div>
+        </div>
+
+        <div class="connect-grid">
+          <a class="link-card" href="https://github.com/heathrowandrews" target="_blank" rel="noopener">
+            <span class="mono-label">CODE</span>
+            <b>GitHub</b>
+            <span>github.com/heathrowandrews</span>
+          </a>
+          <a class="link-card" href="https://bloomsystems.net" target="_blank" rel="noopener">
+            <span class="mono-label">SYSTEMS</span>
+            <b>Bloom Systems</b>
+            <span>bloomsystems.net</span>
+          </a>
+          <a class="link-card" href="https://heathrowandrews.com" target="_blank" rel="noopener">
+            <span class="mono-label">CONSULTING</span>
+            <b>Personal Site</b>
+            <span>heathrowandrews.com</span>
+          </a>
+          <a class="link-card" href="mailto:heathrow@bloomsystems.net">
+            <span class="mono-label">DIRECT</span>
+            <b>Email</b>
+            <span>heathrow@bloomsystems.net</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="telemetry-bar" aria-label="Channel switcher">
+    <div class="telemetry-left">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="chReadout">CH 01 · SIGNAL</span>
+    </div>
+    <div class="channel-dots" role="group" aria-label="Jump to channel">
+      <button type="button" class="dot-btn" data-go="signal" aria-label="Signal" aria-current="step"></button>
+      <button type="button" class="dot-btn" data-go="ecosystem" aria-label="Ecosystem"></button>
+      <button type="button" class="dot-btn" data-go="soil-lab" aria-label="Soil Lab"></button>
+      <button type="button" class="dot-btn" data-go="open-source" aria-label="Open Source"></button>
+      <button type="button" class="dot-btn" data-go="process" aria-label="Process"></button>
+      <button type="button" class="dot-btn" data-go="connect" aria-label="Connect"></button>
+    </div>
+    <div class="telemetry-right">
+      <span>Keys: ← → or 1–6</span>
+    </div>
+  </footer>
+
+  <!-- Repo inspector dialog -->
+  <dialog id="repoDialog" class="app-dialog" closedby="any" aria-labelledby="repoDialogTitle">
+    <div class="dialog-head">
+      <h1 id="repoDialogTitle" class="dialog-title">Repository</h1>
+      <form method="dialog">
+        <button class="ctrl-btn" value="close" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p id="repoDialogDesc"></p>
+      <div class="inspector-meta" id="repoDialogMeta"></div>
+      <div class="quickstart-box">
+        <span class="mono-label">CLONE COMMAND</span>
+        <div class="code-line">
+          <code id="repoDialogClone"></code>
+          <button type="button" class="copy-btn" data-copy-target="repoDialogClone">Copy</button>
+        </div>
+      </div>
+      <ul class="detail-list" id="repoDialogPoints"></ul>
+    </div>
+    <div class="dialog-foot">
+      <a id="repoDialogLink" class="btn btn-primary btn-sm" href="https://github.com/heathrowandrews" target="_blank" rel="noopener">Open on GitHub</a>
+    </div>
+  </dialog>
+
+  <!-- Interactive command terminal dialog -->
+  <dialog id="terminalDialog" class="app-dialog term-dialog" closedby="any" aria-labelledby="termDialogTitle">
+    <div class="dialog-head">
+      <h1 id="termDialogTitle" class="dialog-title">heathrowandrews.dev terminal</h1>
+      <form method="dialog">
+        <button class="ctrl-btn" value="close">Close</button>
+      </form>
+    </div>
+    <div class="term-output" id="termOutput" aria-live="polite">
+      <div class="term-line">Type <b>help</b> to list commands. Press Esc to close.</div>
+    </div>
+    <form class="term-form" id="termForm" autocomplete="off">
+      <span class="term-prompt" aria-hidden="true">visitor@ha ~ %</span>
+      <label for="termInput" class="sr-only">Terminal command</label>
+      <input id="termInput" type="text" placeholder="help" autofocus>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

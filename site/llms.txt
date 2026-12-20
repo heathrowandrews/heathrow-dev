@@ -1,0 +1,19 @@
+# Heathrow Andrews
+
+> Interactive portfolio and open-source hub for local-first AI agent infrastructure.
+
+Heathrow Andrews builds local-first systems, desktop control planes, and open-source developer tools in Portland, Oregon.
+
+## Public Repositories
+- [Owner's Desk](https://github.com/heathrowandrews/owners-desk): Local XP-style desktop and approval inbox for AI agents. Pure Python standard library, MIT license.
+- [Soil](https://github.com/heathrowandrews/soil): Local-first, sourced SQLite memory server over MCP with BM25 search, hashed tokens, secret guard, and revision history. MIT license.
+- [Usage HUD](https://github.com/Thalia-Bloom/usage-hud): macOS menu-bar meters for AI usage pools and limits.
+- [cc-tools](https://github.com/heathrowandrews/cc-tools): Command center for running multiple Claude Code sessions in macOS Terminal with auto-tiling and status colors.
+- [heathrow-dev](https://github.com/heathrowandrews/heathrow-dev): Source code for this interactive six-channel portfolio showcase. MIT license.
+
+## Online Presence
+- Portfolio & Open Source: https://heathrowandrews.dev
+- Consulting: https://heathrowandrews.com
+- Business Systems: https://bloomsystems.net
+- GitHub: https://github.com/heathrowandrews
+- Email: heathrow@bloomsystems.net
