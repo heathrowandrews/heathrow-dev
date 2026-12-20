@@ -278,6 +278,10 @@
     if (window.location.hash !== '#' + id) {
       history.replaceState(null, '', '#' + id);
     }
+    if (id === 'signal') {
+      if (state.motionPaused) requestAnimationFrame(() => drawOrbital(0));
+      else startOrbitalLoop();
+    }
   }
 
   function goToChannel(id, routeFocus = true) {
@@ -556,24 +560,29 @@
     state.simRunning = true;
     clearSimHighlights();
     const packet = $('simPacket');
+    const pill = $('simPill');
+    if (pill) {
+      pill.textContent = 'Running';
+      pill.className = 'sim-pill';
+    }
     const scenarios = {
       fix: [
         { node: 'request', edge: null, x: 85, y: 120, cls: 'lit', msg: 'Scoped bug fix request created.' },
         { node: 'soil', edge: 'edge-req-soil', x: 270, y: 120, cls: 'lit', msg: 'Searched Soil MCP for prior lessons.' },
         { node: 'copy', edge: 'edge-soil-copy', x: 455, y: 120, cls: 'lit', msg: 'Built fix inside isolated work copy.' },
         { node: 'tests', edge: 'edge-copy-test', x: 650, y: 120, cls: 'lit', msg: 'Automated tests and visual checks passed.' },
-        { node: 'ship', edge: 'edge-gate-ship', x: 395, y: 250, cls: 'lit', msg: 'Safe reversible fix shipped and logged.' },
+        { node: 'ship', edge: 'edge-gate-ship', x: 395, y: 250, cls: 'lit', pill: 'Shipped', pillCls: 'pill-ok', msg: 'Safe reversible fix shipped and logged.' },
       ],
       launch: [
         { node: 'request', edge: null, x: 85, y: 120, cls: 'lit', msg: 'Public launch request opened.' },
         { node: 'soil', edge: 'edge-req-soil', x: 270, y: 120, cls: 'lit', msg: 'Checked Soil records for brand rules.' },
         { node: 'copy', edge: 'edge-soil-copy', x: 455, y: 120, cls: 'lit', msg: 'Staged site build in isolated folder.' },
         { node: 'tests', edge: 'edge-copy-test', x: 650, y: 120, cls: 'lit', msg: 'Links, hygiene, and phone view verified.' },
-        { node: 'gate', edge: 'edge-test-gate', x: 650, y: 250, cls: 'lit-gate', msg: 'Paused at Human Gate for explicit approval.' },
+        { node: 'gate', edge: 'edge-test-gate', x: 650, y: 250, cls: 'lit-gate', pill: 'Human Gate', pillCls: 'pill-gate', msg: 'Paused at Human Gate for explicit approval.' },
       ],
       secret: [
         { node: 'request', edge: null, x: 85, y: 120, cls: 'lit', msg: 'Agent tried to store a note with a raw token.' },
-        { node: 'soil', edge: 'edge-req-soil', x: 270, y: 120, cls: 'lit-bad', bad: true, msg: 'Blocked: Soil secret guard rejected token pattern.' },
+        { node: 'soil', edge: 'edge-req-soil', x: 270, y: 120, cls: 'lit-bad', bad: true, pill: 'Blocked', pillCls: 'pill-bad', msg: 'Blocked: Soil secret guard rejected token pattern.' },
       ],
     };
     const steps = scenarios[state.simScenario];
@@ -588,6 +597,10 @@
         if (nodeEl) nodeEl.classList.add(step.bad ? 'bad' : 'hit');
         selectEcoNode(step.node);
         $('simMessage').textContent = step.msg;
+        if (pill && step.pill) {
+          pill.textContent = step.pill;
+          pill.className = 'sim-pill ' + (step.pillCls || '');
+        }
         if (idx === steps.length - 1) {
           state.simRunning = false;
         }

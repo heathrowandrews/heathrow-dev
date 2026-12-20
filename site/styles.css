@@ -1,4 +1,4 @@
-/* heathrowandrews.dev — zero-dependency futuristic systems studio */
+/* heathrowandrews.dev: zero-dependency futuristic systems studio */
 :root {
   --bg: #070a10;
   --surface: #0e141f;
@@ -347,6 +347,9 @@ html[data-theme="light"] .btn-primary { color: #ffffff; }
   flex-shrink: 0; font: 600 11px/1 var(--mono); padding: 5px 8px;
   border-radius: 5px; background: var(--cyan-soft); color: var(--cyan);
 }
+.sim-pill.pill-ok { background: var(--green-soft); color: var(--green); }
+.sim-pill.pill-gate { background: var(--rose-soft); color: var(--rose); }
+.sim-pill.pill-bad { background: var(--red-soft); color: var(--red); }
 .inspector-card { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .inspector-card h3 { margin: 0; font-size: 20px; }
 .inspector-card p { margin: 0; color: var(--soft); font-size: 14px; }
@@ -426,6 +429,14 @@ html[data-theme="light"] .btn-primary { color: #ffffff; }
 }
 .tab-panels { display: grid; }
 .tab-panels > [role="tabpanel"] { grid-area: 1 / 1; }
+.tab-panels > [role="tabpanel"][hidden] {
+  pointer-events: none;
+  z-index: -1;
+}
+.tab-panels > [role="tabpanel"]:not([hidden]) {
+  position: relative;
+  z-index: 1;
+}
 .repo-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 14px; padding-block-start: 4px;
@@ -569,11 +580,25 @@ dialog::backdrop {
   .channel-inner { justify-content: flex-start; }
   .telemetry-right { display: none; }
 }
+@media (pointer: coarse) {
+  .ctrl-btn, .btn-sm, .seg-btn, .orb-chip, .copy-btn {
+    min-block-size: 44px;
+  }
+  .dot-btn {
+    block-size: 44px;
+    inline-size: 32px;
+  }
+  .soil-search-row input, .soil-search-row select,
+  .soil-form input, .soil-form select, .soil-form textarea,
+  .term-form input {
+    font-size: 16px;
+  }
+}
 @media (max-width: 600px) {
   .brand-domain { display: none; }
   .header-inner { padding-inline: 10px; gap: 6px; }
   .header-controls { gap: 5px; }
-  .ctrl-btn { padding-inline: 8px; font-size: 11px; min-block-size: 36px; }
+  .ctrl-btn { padding-inline: 10px; font-size: 12px; min-block-size: 44px; }
   #motionToggle { display: none; }
   .channel { padding: 18px 14px; }
   .soil-search-row { flex-direction: column; }

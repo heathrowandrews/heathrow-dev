@@ -66,6 +66,20 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('role="dialog"', html)
         self.assertNotIn('aria-modal', html)
 
+    def test_hidden_tabpanels_disable_pointer_events(self):
+        css = (SITE / 'styles.css').read_text(encoding='utf-8')
+        self.assertRegex(
+            css,
+            r'\.tab-panels\s*>\s*\[role="tabpanel"\]\[hidden\][^{]*\{[^}]*pointer-events:\s*none',
+        )
+
+    def test_no_em_dashes_in_site_or_readme(self):
+        hits = []
+        for path in [ROOT / 'README.md', *SITE.rglob('*')]:
+            if path.is_file() and '\u2014' in path.read_text(encoding='utf-8'):
+                hits.append(str(path.relative_to(ROOT)))
+        self.assertEqual(hits, [], 'Found em dashes in: ' + ', '.join(hits))
+
 
 if __name__ == '__main__':
     unittest.main()
