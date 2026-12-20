@@ -73,6 +73,11 @@ class SiteTests(unittest.TestCase):
             r'\.tab-panels\s*>\s*\[role="tabpanel"\]\[hidden\][^{]*\{[^}]*pointer-events:\s*none',
         )
 
+    def test_dialog_grid_prevents_horizontal_clipping(self):
+        css = (SITE / 'styles.css').read_text(encoding='utf-8')
+        self.assertRegex(css, r'dialog\.app-dialog\[open\][^{]*\{[^}]*minmax\(0,\s*1fr\)')
+        self.assertRegex(css, r'\.dialog-body[^{]*\{[^}]*minmax\(0,\s*1fr\)')
+
     def test_no_em_dashes_in_site_or_readme(self):
         hits = []
         for path in [ROOT / 'README.md', *SITE.rglob('*')]:
