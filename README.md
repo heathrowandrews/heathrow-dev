@@ -18,12 +18,13 @@ python3 -B -m unittest discover -s tests -v
 
 ## Channels
 
-1. **Signal:** overview and interactive orbital ecosystem canvas.
-2. **Ecosystem:** clickable architecture map with live job simulation.
-3. **Soil Lab:** in-browser MCP memory sandbox with BM25 search and secret guard.
-4. **Open Source:** tabbed catalog of public MIT repositories, led by [Slime Mold Protocol (SMP)](https://github.com/heathrowandrews/slime-mold-protocol).
-5. **Process:** 5-stop engineering discipline rail.
-6. **Connect:** unified links and interactive command terminal.
+1. **Signal:** overview, hero artwork, interactive orbital canvas, and stack diagram switch.
+2. **Ecosystem:** clickable architecture map, live simulation, and four-layer SVG diagram.
+3. **SMP Lab:** interactive Slime Mold Protocol sandbox with live chemotaxis canvas, native sliders, 2-strike prune check, and SVG diagrams.
+4. **Soil Lab:** in-browser MCP memory sandbox with BM25 search, secret guard, and pipeline SVG diagram.
+5. **Open Source:** tabbed catalog of public MIT repositories with visual previews.
+6. **Process:** 5-stop engineering discipline rail.
+7. **Connect:** unified links and interactive command terminal.
 
 ## License
 

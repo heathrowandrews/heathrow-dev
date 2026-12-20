@@ -1,6 +1,6 @@
 # Heathrow Andrews
 
-> Interactive portfolio and open-source hub for local-first AI agent infrastructure.
+> Interactive seven-channel portfolio, SMP Lab, Soil Lab, and visual diagrams for local-first AI agent infrastructure.
 
 Heathrow Andrews builds local-first systems, desktop control planes, and open-source developer tools in Portland, Oregon.
 

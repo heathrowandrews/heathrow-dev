@@ -4,10 +4,11 @@
   const CHANNELS = [
     { id: 'signal', label: 'CH 01 · SIGNAL', heading: 'signal-heading' },
     { id: 'ecosystem', label: 'CH 02 · ECOSYSTEM', heading: 'eco-heading' },
-    { id: 'soil-lab', label: 'CH 03 · SOIL LAB', heading: 'soil-heading' },
-    { id: 'open-source', label: 'CH 04 · OPEN SOURCE', heading: 'oss-heading' },
-    { id: 'process', label: 'CH 05 · PROCESS', heading: 'proc-heading' },
-    { id: 'connect', label: 'CH 06 · CONNECT', heading: 'conn-heading' },
+    { id: 'smp-lab', label: 'CH 03 · SMP LAB', heading: 'smp-heading' },
+    { id: 'soil-lab', label: 'CH 04 · SOIL LAB', heading: 'soil-heading' },
+    { id: 'open-source', label: 'CH 05 · OPEN SOURCE', heading: 'oss-heading' },
+    { id: 'process', label: 'CH 06 · PROCESS', heading: 'proc-heading' },
+    { id: 'connect', label: 'CH 07 · CONNECT', heading: 'conn-heading' },
   ];
 
   const ORB_NODES = {
@@ -105,6 +106,8 @@
       name: 'slime-mold-protocol',
       cat: 'infra',
       tag: 'MIT · Python + Spec',
+      media: 'media/smp-hero.webp',
+      alt: 'Slime Mold Protocol bio-luminescent network artwork',
       desc: 'Chemotaxis steering for AI agent teams: follow Food and Scent, heal Cuts first, and prune Burn after 2 strikes.',
       url: 'https://github.com/heathrowandrews/slime-mold-protocol',
       clone: 'git clone https://github.com/heathrowandrews/slime-mold-protocol.git',
@@ -118,6 +121,8 @@
       name: 'owners-desk',
       cat: 'desktop',
       tag: 'MIT · Python',
+      media: 'media/ecosystem-hero.webp',
+      alt: 'Local desktop workstation and approval shield studio diorama',
       desc: 'Local XP-style desktop and approval inbox for AI agents. Zero required packages.',
       url: 'https://github.com/heathrowandrews/owners-desk',
       clone: 'git clone https://github.com/heathrowandrews/owners-desk.git',
@@ -131,6 +136,8 @@
       name: 'soil',
       cat: 'infra',
       tag: 'MIT · MCP + SQLite',
+      media: 'media/soil-architecture.svg',
+      alt: 'Soil MCP local-first memory pipeline diagram',
       desc: 'Local-first sourced memory server for AI agents with BM25 search and secret guard.',
       url: 'https://github.com/heathrowandrews/soil',
       clone: 'git clone https://github.com/heathrowandrews/soil.git',
@@ -144,6 +151,8 @@
       name: 'usage-hud',
       cat: 'desktop',
       tag: 'Open Source · Swift',
+      media: 'media/ecosystem-architecture.svg',
+      alt: 'Four-layer local-first AI stack architecture diagram',
       desc: 'macOS menu-bar meters for monitoring AI tool usage pools and reset timers.',
       url: 'https://github.com/Thalia-Bloom/usage-hud',
       clone: 'git clone https://github.com/Thalia-Bloom/usage-hud.git',
@@ -157,6 +166,8 @@
       name: 'cc-tools',
       cat: 'cli',
       tag: 'Open Source · macOS',
+      media: 'media/smp-scoring.svg',
+      alt: 'Live Nutrient Pulse chemotaxis scoring chart',
       desc: 'Command center for running multiple Claude Code sessions with auto-tiling and status colors.',
       url: 'https://github.com/heathrowandrews/cc-tools',
       clone: 'git clone https://github.com/heathrowandrews/cc-tools.git',
@@ -170,13 +181,15 @@
       name: 'heathrow-dev',
       cat: 'infra',
       tag: 'MIT · Web',
-      desc: 'Source code for this zero-dependency six-channel interactive portfolio showcase.',
+      media: 'media/smp-loop.svg',
+      alt: 'Slime Mold Protocol four-stage system loop diagram',
+      desc: 'Source code for this zero-dependency seven-channel interactive portfolio showcase.',
       url: 'https://github.com/heathrowandrews/heathrow-dev',
       clone: 'git clone https://github.com/heathrowandrews/heathrow-dev.git',
       points: [
         'Zero external fonts, CDNs, or trackers',
         'Native View Transitions, Popover, Tabs, and Dialog APIs',
-        'Includes dark and light themes plus reduced-motion controls',
+        'Includes interactive SMP Lab, Soil Lab, and SVG diagrams',
       ],
     },
   ];
@@ -300,6 +313,9 @@
     if (id === 'signal') {
       if (state.motionPaused) requestAnimationFrame(() => drawOrbital(0));
       else startOrbitalLoop();
+    } else if (id === 'smp-lab') {
+      if (state.motionPaused) requestAnimationFrame(() => drawSmpCanvas(0));
+      else startSmpLoop();
     }
   }
 
@@ -338,7 +354,7 @@
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       goToChannel(CHANNELS[(idx - 1 + CHANNELS.length) % CHANNELS.length].id, true);
-    } else if (e.key >= '1' && e.key <= '6') {
+    } else if (e.key >= '1' && e.key <= '7') {
       goToChannel(CHANNELS[Number(e.key) - 1].id, true);
     }
   });
@@ -368,8 +384,13 @@
   function syncMotionUI() {
     document.body.classList.toggle('motion-paused', state.motionPaused);
     motionToggle.textContent = state.motionPaused ? 'Play motion' : 'Pause motion';
-    if (state.motionPaused) drawOrbital(0);
-    else startOrbitalLoop();
+    if (state.motionPaused) {
+      drawOrbital(0);
+      drawSmpCanvas(0);
+    } else {
+      if (state.channel === 'signal') startOrbitalLoop();
+      if (state.channel === 'smp-lab') startSmpLoop();
+    }
   }
   motionToggle.addEventListener('click', () => {
     state.motionPaused = !state.motionPaused;
@@ -504,8 +525,9 @@
 
   function startOrbitalLoop() {
     cancelAnimationFrame(rafId);
+    if (orbSkipped) return;
     const tick = (ts) => {
-      if (state.motionPaused || document.hidden || state.channel !== 'signal') {
+      if (state.motionPaused || document.hidden || orbSkipped || state.channel !== 'signal') {
         rafId = 0;
         return;
       }
@@ -515,8 +537,62 @@
     rafId = requestAnimationFrame(tick);
   }
 
+  let orbSkipped = false;
+  let smpSkipped = false;
+  let smpRafId = 0;
+  function bindCanvasVisibility(el, onState) {
+    if (!el) return;
+    if ('contentVisibility' in document.documentElement.style) {
+      el.addEventListener('contentvisibilityautostatechange', (event) => {
+        onState(Boolean(event.skipped));
+      });
+    } else if (typeof IntersectionObserver !== 'undefined') {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => onState(!entry.isIntersecting));
+      }, { rootMargin: '200px' });
+      obs.observe(el);
+    }
+  }
+  bindCanvasVisibility($('orbCanvasWrap'), (skipped) => {
+    orbSkipped = skipped;
+    if (skipped) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (!state.motionPaused && state.channel === 'signal') {
+      startOrbitalLoop();
+    }
+  });
+  bindCanvasVisibility($('smpCanvasWrap'), (skipped) => {
+    smpSkipped = skipped;
+    if (skipped) {
+      cancelAnimationFrame(smpRafId);
+      smpRafId = 0;
+    } else if (!state.motionPaused && state.channel === 'smp-lab') {
+      startSmpLoop();
+    }
+  });
+
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !state.motionPaused && state.channel === 'signal') startOrbitalLoop();
+    if (!document.hidden && !state.motionPaused) {
+      if (state.channel === 'signal') startOrbitalLoop();
+      if (state.channel === 'smp-lab') startSmpLoop();
+    }
+  });
+
+  /* ---------- View toggles (Live vs Diagram) ---------- */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-view-group][data-view]');
+    if (!btn) return;
+    const group = btn.dataset.viewGroup;
+    const view = btn.dataset.view;
+    document.querySelectorAll(`[data-view-group="${group}"]`).forEach((b) => {
+      b.classList.toggle('active', b === btn);
+    });
+    document.querySelectorAll(`[data-view-panel^="${group}:"]`).forEach((panel) => {
+      panel.hidden = panel.dataset.viewPanel !== `${group}:${view}`;
+    });
+    if (group === 'signal' && view === 'live' && !state.motionPaused) startOrbitalLoop();
+    if (group === 'smp' && view === 'live' && !state.motionPaused) startSmpLoop();
   });
 
   orbCanvas.addEventListener('click', (e) => {
@@ -533,7 +609,6 @@
   });
 
   selectOrbNode('desk');
-  syncMotionUI();
 
   /* ---------- 02 Ecosystem map & simulator ---------- */
   function selectEcoNode(key) {
@@ -635,7 +710,278 @@
     });
   });
 
-  /* ---------- 03 Soil Lab sandbox ---------- */
+  /* ---------- 03 SMP Lab sandbox ---------- */
+  const DEFAULT_SMP_VEINS = () => [
+    { id: 'food-kit', title: 'Refresh top guide listing', state: 'active', approved_cut: false, food_usd: 98, scent_count: 40, spend_usd: 0, burn_hours: 0.5, window_hours: 48, elapsed_hours: 20, strikes: 0 },
+    { id: 'cut-link', title: 'Heal broken checkout link', state: 'cut', approved_cut: true, food_usd: 0, scent_count: 22, spend_usd: 0, burn_hours: 1.0, window_hours: 48, elapsed_hours: 8, strikes: 0 },
+    { id: 'scent-clip', title: 'Short explainer video hook', state: 'active', approved_cut: false, food_usd: 0, scent_count: 15, spend_usd: 0, burn_hours: 1.5, window_hours: 48, elapsed_hours: 12, strikes: 0 },
+    { id: 'burn-idle', title: 'Internal color tweak', state: 'active', approved_cut: false, food_usd: 0, scent_count: 0, spend_usd: 0, burn_hours: 6.0, window_hours: 48, elapsed_hours: 50, strikes: 1 },
+  ];
+  let smpVeins = DEFAULT_SMP_VEINS();
+  let selectedSmpId = 'cut-link';
+
+  function scoreSmpVein(v) {
+    if (v.state === 'pruned') return -999;
+    let s = 0;
+    if (v.approved_cut && (v.state === 'active' || v.state === 'cut')) s += 14;
+    s += Math.min(Math.max(v.food_usd, 0), 1000) * 0.25;
+    s += Math.min(Math.max(v.scent_count, 0), 500) * 0.10;
+    if (v.spend_usd === 0) s += 2;
+    if (v.food_usd === 0 && v.scent_count === 0) s -= Math.max(v.burn_hours, 0) * 1.5;
+    s -= Math.max(v.strikes, 0) * 8;
+    return Math.round(s * 100) / 100;
+  }
+
+  function syncSliderCss(slider, textVal) {
+    if (!slider) return;
+    slider.style.setProperty('--attr-min', slider.min || 0);
+    slider.style.setProperty('--attr-max', slider.max || 100);
+    slider.style.setProperty('--control-value', slider.value);
+    if (textVal) slider.setAttribute('aria-valuetext', textVal);
+  }
+
+  function currentSmpVein() {
+    return smpVeins.find((v) => v.id === selectedSmpId) || smpVeins[0];
+  }
+
+  function drawSmpCanvas(ts) {
+    const canvas = $('smpCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, Math.round(rect.width || 560));
+    const h = Math.max(240, Math.round(rect.height || 270));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.16;
+    const cy = h * 0.5;
+    const endX = w * 0.80;
+    const ys = [h * 0.18, h * 0.40, h * 0.62, h * 0.84];
+    const t = state.motionPaused ? 0 : ts * 0.001;
+
+    ctx.fillStyle = '#070a10';
+    ctx.fillRect(0, 0, w, h);
+
+    smpVeins.forEach((v, idx) => {
+      const ty = ys[idx] || cy;
+      const score = scoreSmpVein(v);
+      const pruned = v.state === 'pruned';
+      const tone = pruned ? '#f87171' : (v.approved_cut ? '#f59e0b' : (v.food_usd > 0 ? '#34d399' : '#38bdf8'));
+      const width = pruned ? 1.5 : Math.max(2.5, Math.min(9, 2 + Math.max(0, score) * 0.12));
+      const cpX = w * 0.48;
+      const cpY = (cy + ty) * 0.5 + (idx % 2 === 0 ? -16 : 16);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.quadraticCurveTo(cpX, cpY, endX, ty);
+      ctx.strokeStyle = tone;
+      ctx.lineWidth = width;
+      ctx.globalAlpha = pruned ? 0.45 : (v.id === selectedSmpId ? 0.95 : 0.62);
+      if (pruned) ctx.setLineDash([6, 6]);
+      ctx.stroke();
+      ctx.restore();
+
+      if (!pruned && !state.motionPaused) {
+        const speed = 0.25 + Math.min(1.2, Math.max(0, score) * 0.02);
+        const u = (t * speed + idx * 0.23) % 1;
+        const inv = 1 - u;
+        const px = inv * inv * cx + 2 * inv * u * cpX + u * u * endX;
+        const py = inv * inv * cy + 2 * inv * u * cpY + u * u * ty;
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fillStyle = tone;
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(endX, ty, pruned ? 5 : 8, 0, Math.PI * 2);
+      ctx.fillStyle = tone;
+      ctx.globalAlpha = pruned ? 0.5 : 0.9;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#eef4fc';
+      ctx.font = '700 11px ui-monospace, Menlo, monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(v.id, endX + 14, ty - 6);
+      ctx.fillStyle = tone;
+      ctx.font = '600 10px ui-monospace, Menlo, monospace';
+      ctx.fillText(pruned ? 'PRUNED' : (score >= 0 ? `+${score.toFixed(1)}` : score.toFixed(1)), endX + 14, ty + 8);
+    });
+
+    // Root hub
+    ctx.beginPath();
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fillStyle = '#0e141f';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.stroke();
+    ctx.fillStyle = '#eef4fc';
+    ctx.font = '700 10px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SMP', cx, cy);
+  }
+
+  function startSmpLoop() {
+    cancelAnimationFrame(smpRafId);
+    if (smpSkipped) return;
+    const tick = (ts) => {
+      if (state.motionPaused || document.hidden || smpSkipped || state.channel !== 'smp-lab') {
+        smpRafId = 0;
+        return;
+      }
+      drawSmpCanvas(ts);
+      smpRafId = requestAnimationFrame(tick);
+    };
+    smpRafId = requestAnimationFrame(tick);
+  }
+
+  function renderSmpLab() {
+    const chips = $('smpVeinChips');
+    const pulseList = $('smpPulseList');
+    if (!chips || !pulseList) return;
+    const cur = currentSmpVein();
+    chips.innerHTML = smpVeins.map((v) => `
+      <button type="button" class="orb-chip ${v.id === cur.id ? 'active' : ''}" data-smp-vein="${esc(v.id)}">${esc(v.id)}</button>
+    `).join('');
+
+    const ranked = [...smpVeins].sort((a, b) => scoreSmpVein(b) - scoreSmpVein(a));
+    const maxScore = Math.max(20, ...ranked.filter((v) => v.state !== 'pruned').map((v) => Math.max(0, scoreSmpVein(v))));
+    const topCut = ranked.find((v) => v.state !== 'pruned' && v.approved_cut);
+    $('smpTopCut').textContent = topCut ? `Top Cut: ${topCut.id}` : 'Top Cut: none';
+    $('smpStateBadge').textContent = cur.state === 'pruned' ? 'pruned (2 strikes)' : `${cur.state} · ${cur.strikes} str`;
+
+    pulseList.innerHTML = ranked.map((v) => {
+      const sc = scoreSmpVein(v);
+      const pruned = v.state === 'pruned';
+      const pct = pruned ? 100 : Math.max(4, Math.min(100, Math.round((Math.max(0, sc) / maxScore) * 100)));
+      const tone = pruned ? 'tone-pruned' : (v.approved_cut ? 'tone-cut' : (v.food_usd > 0 ? 'tone-food' : ''));
+      return `
+        <div class="smp-pulse-row ${v.id === cur.id ? 'is-selected' : ''} ${pruned ? 'is-pruned' : ''}">
+          <span>${esc(v.id)}</span>
+          <div class="smp-bar-track"><i class="smp-bar-fill ${tone}" style="inline-size: ${pct}%"></i></div>
+          <span class="smp-score">${pruned ? 'PRUNED' : (sc >= 0 ? `+${sc.toFixed(1)}` : sc.toFixed(1))}</span>
+        </div>
+      `;
+    }).join('');
+
+    const food = $('smpFood');
+    const scent = $('smpScent');
+    const elapsed = $('smpElapsed');
+    food.value = String(cur.food_usd);
+    scent.value = String(cur.scent_count);
+    elapsed.value = String(cur.elapsed_hours);
+    $('smpCutToggle').checked = Boolean(cur.approved_cut);
+    $('smpFoodOut').textContent = `$${cur.food_usd}`;
+    $('smpScentOut').textContent = String(cur.scent_count);
+    $('smpElapsedOut').textContent = `${cur.elapsed_hours}h / ${cur.window_hours}h`;
+    syncSliderCss(food, `$${cur.food_usd} Food`);
+    syncSliderCss(scent, `${cur.scent_count} human Scent`);
+    syncSliderCss(elapsed, `${cur.elapsed_hours} hours elapsed`);
+    drawSmpCanvas(performance.now());
+  }
+
+  $('smpVeinChips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-smp-vein]');
+    if (!btn) return;
+    selectedSmpId = btn.dataset.smpVein;
+    renderSmpLab();
+  });
+
+  ['smpFood', 'smpScent', 'smpElapsed'].forEach((id) => {
+    $(id)?.addEventListener('input', (e) => {
+      const cur = currentSmpVein();
+      const val = Number(e.target.value);
+      if (id === 'smpFood') cur.food_usd = val;
+      if (id === 'smpScent') cur.scent_count = val;
+      if (id === 'smpElapsed') cur.elapsed_hours = val;
+      if (cur.state === 'pruned' && (cur.food_usd > 0 || cur.scent_count > 0)) {
+        cur.state = cur.approved_cut ? 'cut' : 'active';
+        cur.strikes = 0;
+      }
+      renderSmpLab();
+    });
+  });
+
+  $('smpCutToggle')?.addEventListener('change', (e) => {
+    const cur = currentSmpVein();
+    cur.approved_cut = Boolean(e.target.checked);
+    if (cur.state !== 'pruned') cur.state = cur.approved_cut ? 'cut' : 'active';
+    renderSmpLab();
+  });
+
+  $('smpCheckBtn')?.addEventListener('click', () => {
+    const events = [];
+    for (const v of smpVeins) {
+      if (v.state === 'pruned') continue;
+      if (v.food_usd > 0 || v.scent_count > 0) {
+        if (v.strikes > 0) {
+          v.strikes = 0;
+          events.push(`${v.id}: strikes reset`);
+        }
+      } else if (v.elapsed_hours >= v.window_hours) {
+        v.strikes += 1;
+        if (v.strikes >= 2) {
+          v.state = 'pruned';
+          events.push(`${v.id}: PRUNED (2 strikes)`);
+        } else {
+          events.push(`${v.id}: +1 strike (${v.strikes}/2)`);
+        }
+      }
+    }
+    const log = $('smpStatusLog');
+    if (events.length) {
+      log.textContent = 'Window check: ' + events.join(' · ');
+      log.className = 'soil-result ok';
+    } else {
+      log.textContent = 'Window check: all veins healthy or within window.';
+      log.className = 'soil-result';
+    }
+    renderSmpLab();
+  });
+
+  $('smpResetBtn')?.addEventListener('click', () => {
+    smpVeins = DEFAULT_SMP_VEINS();
+    selectedSmpId = 'cut-link';
+    const log = $('smpStatusLog');
+    log.textContent = 'Reset to default python3 smp.py demo sample.';
+    log.className = 'soil-result';
+    renderSmpLab();
+  });
+
+  document.querySelectorAll('[data-smp-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      smpVeins = DEFAULT_SMP_VEINS();
+      const preset = btn.dataset.smpPreset;
+      if (preset === 'cut') {
+        selectedSmpId = 'cut-link';
+        $('smpStatusLog').textContent = 'Preset: Approved Cut gets +14.0 boost to heal broken revenue veins first.';
+      } else if (preset === 'food') {
+        selectedSmpId = 'food-kit';
+        currentSmpVein().food_usd = 240;
+        $('smpStatusLog').textContent = 'Preset: Verified Food ($240) pulls maximum flow straight to the winning vein.';
+      } else if (preset === 'prune') {
+        selectedSmpId = 'burn-idle';
+        $('smpCheckBtn').click();
+        return;
+      }
+      renderSmpLab();
+    });
+  });
+
+  renderSmpLab();
+  syncMotionUI();
+
+  /* ---------- 04 Soil Lab sandbox ---------- */
   function renderSoil() {
     const q = $('soilQuery').value.trim().toLowerCase();
     const kind = $('soilKindFilter').value;
@@ -724,10 +1070,11 @@
 
   renderSoil();
 
-  /* ---------- 04 Open Source tabs & cards ---------- */
+  /* ---------- 05 Open Source tabs & cards ---------- */
   function repoCardHtml(r) {
     return `
       <article class="repo-card">
+        <img class="repo-thumb" src="${esc(r.media)}" alt="${esc(r.alt)}" width="600" height="338" loading="lazy">
         <div class="repo-top">
           <span class="repo-name">${esc(r.name)}</span>
           <span class="chip">${esc(r.tag)}</span>
@@ -849,6 +1196,11 @@
     const repo = REPOS.find((r) => r.name === btn.dataset.inspect);
     if (!repo) return;
     $('repoDialogTitle').textContent = repo.name;
+    const dImg = $('repoDialogImg');
+    if (dImg) {
+      dImg.src = repo.media;
+      dImg.alt = repo.alt;
+    }
     $('repoDialogDesc').textContent = repo.desc;
     $('repoDialogMeta').innerHTML = `<span class="chip">${esc(repo.tag)}</span><span class="chip chip-ok">Public</span>`;
     $('repoDialogClone').textContent = repo.clone;
@@ -906,7 +1258,7 @@
         $('terminalDialog').close();
         goToChannel(target.id, true);
       } else {
-        logTerm('Channels: signal, ecosystem, soil-lab, open-source, process, connect');
+        logTerm('Channels: signal, ecosystem, smp-lab, soil-lab, open-source, process, connect');
       }
     } else if (cmd === 'clear') {
       termOut.innerHTML = '';

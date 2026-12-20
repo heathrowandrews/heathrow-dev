@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="ecoArchTitle ecoArchDesc">
+  <title id="ecoArchTitle">How the Local-First AI Stack Works</title>
+  <desc id="ecoArchDesc">Four-layer architecture showing Owner's Desk, Usage HUD, cc-tools, Slime Mold Protocol, Soil MCP, and the Work Copy to Human Gate pipeline.</desc>
+  <defs>
+    <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f472b6"/>
+    </marker>
+    <pattern id="ecoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182235" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="520" rx="16" fill="#070a10"/>
+  <rect width="1200" height="520" rx="16" fill="url(#ecoGrid)" opacity="0.65"/>
+  <rect x="1" y="1" width="1198" height="518" rx="15" fill="none" stroke="#324360" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="44" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">HEATHROWANDREWS.DEV · FOUR-LAYER STACK</text>
+  <text x="44" y="74" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="24" font-weight="700">How the local-first AI stack works</text>
+  <text x="1156" y="70" text-anchor="end" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100% local data · MIT core · Zero cloud lock-in</text>
+
+  <!-- Vertical connectors between layers -->
+  <line x1="600" y1="184" x2="600" y2="206" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrC)"/>
+  <line x1="600" y1="286" x2="600" y2="308" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrC)"/>
+  <line x1="600" y1="388" x2="600" y2="410" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrC)"/>
+
+  <!-- LAYER 1: Control Surface -->
+  <g transform="translate(44, 98)">
+    <text x="0" y="14" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 1 · HUMAN CONTROL</text>
+    <rect x="0" y="22" width="546" height="64" rx="10" fill="#0e141f" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="20" y="48" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Owner's Desk</text>
+    <text x="20" y="70" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Approval Inbox, Notes, and local desktop shell (MIT · Python stdlib)</text>
+
+    <rect x="566" y="22" width="266" height="64" rx="10" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="586" y="48" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Usage HUD</text>
+    <text x="586" y="70" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">macOS menu-bar meters (Swift)</text>
+
+    <rect x="846" y="22" width="266" height="64" rx="10" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="866" y="48" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">cc-tools</text>
+    <text x="866" y="70" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Auto-tiled Terminal sessions</text>
+  </g>
+
+  <!-- LAYER 2: SMP Steering -->
+  <g transform="translate(44, 200)">
+    <text x="0" y="14" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 2 · CHEMOTAXIS ROUTER</text>
+    <rect x="0" y="22" width="1112" height="64" rx="10" fill="#17150f" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="20" y="48" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Slime Mold Protocol (SMP)</text>
+    <text x="20" y="70" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Steers active work with 24h to 48h probe checks and 2-strike pruning</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">
+      <rect x="650" y="38" width="96" height="30" rx="6" fill="#101c22" stroke="#34d399" stroke-width="1.2"/>
+      <text x="698" y="57" text-anchor="middle" fill="#34d399">Food</text>
+      <rect x="760" y="38" width="96" height="30" rx="6" fill="#0e1a29" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="808" y="57" text-anchor="middle" fill="#38bdf8">Scent</text>
+      <rect x="870" y="38" width="104" height="30" rx="6" fill="#211b10" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="922" y="57" text-anchor="middle" fill="#f59e0b">Cut (+14)</text>
+      <rect x="988" y="38" width="104" height="30" rx="6" fill="#221319" stroke="#f87171" stroke-width="1.2"/>
+      <text x="1040" y="57" text-anchor="middle" fill="#f87171">Burn</text>
+    </g>
+  </g>
+
+  <!-- LAYER 3: Soil MCP -->
+  <g transform="translate(44, 302)">
+    <text x="0" y="14" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 3 · SOURCED MEMORY</text>
+    <rect x="0" y="22" width="1112" height="64" rx="10" fill="#0d1724" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="20" y="48" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Soil MCP</text>
+    <text x="20" y="70" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Memory is evidence, never permission · Loopback SQLite WAL + SHA-256</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">
+      <rect x="598" y="38" width="122" height="30" rx="6" fill="#141c2c" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="659" y="57" text-anchor="middle" fill="#eef4fc">BM25 search</text>
+      <rect x="734" y="38" width="124" height="30" rx="6" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+      <text x="796" y="57" text-anchor="middle" fill="#9bb0ca">Secret guard</text>
+      <rect x="872" y="38" width="110" height="30" rx="6" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+      <text x="927" y="57" text-anchor="middle" fill="#9bb0ca">200/day cap</text>
+      <rect x="996" y="38" width="96" height="30" rx="6" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+      <text x="1044" y="57" text-anchor="middle" fill="#9bb0ca">Revisions</text>
+    </g>
+  </g>
+
+  <!-- LAYER 4: Execution Pipeline -->
+  <g transform="translate(44, 404)">
+    <text x="0" y="14" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 4 · SAFE DELIVERY PIPELINE</text>
+
+    <rect x="0" y="24" width="242" height="62" rx="10" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="121" y="50" text-anchor="middle" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Work Copy</text>
+    <text x="121" y="70" text-anchor="middle" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Isolated git branch</text>
+
+    <line x1="242" y1="55" x2="282" y2="55" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrC)"/>
+
+    <rect x="290" y="24" width="256" height="62" rx="10" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="418" y="50" text-anchor="middle" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Tests + Visual Proof</text>
+    <text x="418" y="70" text-anchor="middle" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">1280px &amp; 390px checks</text>
+
+    <line x1="546" y1="55" x2="586" y2="55" stroke="#f472b6" stroke-width="2.5" marker-end="url(#arrR)"/>
+
+    <rect x="594" y="24" width="242" height="62" rx="10" fill="#171019" stroke="#f472b6" stroke-width="2"/>
+    <text x="715" y="50" text-anchor="middle" fill="#f472b6" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Human Gate</text>
+    <text x="715" y="70" text-anchor="middle" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Money, launch, delete</text>
+
+    <line x1="836" y1="55" x2="876" y2="55" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+    <rect x="884" y="24" width="228" height="62" rx="10" fill="#101c22" stroke="#34d399" stroke-width="1.5"/>
+    <text x="998" y="50" text-anchor="middle" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Verified Ship</text>
+    <text x="998" y="70" text-anchor="middle" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Receipt saved to Soil</text>
+  </g>
+</svg>

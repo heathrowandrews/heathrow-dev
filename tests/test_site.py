@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 ALLOWED_URLS = {'https://github.com/Thalia-Bloom/usage-hud'}
+TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.txt', '.xml', '.md'}
 FORBIDDEN = [
     r'goodbid',
     r'tail0513ff',
@@ -38,7 +39,7 @@ class SiteTests(unittest.TestCase):
         pattern = re.compile('|'.join(FORBIDDEN), re.I)
         hits = []
         for path in SITE.rglob('*'):
-            if not path.is_file():
+            if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
                 continue
             text = path.read_text(encoding='utf-8')
             for allowed in ALLOWED_URLS:
@@ -81,7 +82,7 @@ class SiteTests(unittest.TestCase):
     def test_no_em_dashes_in_site_or_readme(self):
         hits = []
         for path in [ROOT / 'README.md', *SITE.rglob('*')]:
-            if path.is_file() and '\u2014' in path.read_text(encoding='utf-8'):
+            if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES and '\u2014' in path.read_text(encoding='utf-8'):
                 hits.append(str(path.relative_to(ROOT)))
         self.assertEqual(hits, [], 'Found em dashes in: ' + ', '.join(hits))
 
@@ -92,6 +93,29 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Slime Mold', js)
         self.assertIn('slime-mold-protocol', llms)
         self.assertIn('Slime Mold', llms)
+
+    def test_media_diagrams_and_modern_controls(self):
+        media_dir = SITE / 'media'
+        for svg_name in ('smp-loop.svg', 'smp-scoring.svg', 'ecosystem-architecture.svg', 'soil-architecture.svg'):
+            svg = media_dir / svg_name
+            self.assertTrue(svg.is_file(), f'Missing site/media/{svg_name}')
+            tree = ET.parse(svg)
+            self.assertTrue(tree.getroot().tag.endswith('svg'), f'{svg_name} root is not svg')
+        for webp_name in ('smp-hero.webp', 'ecosystem-hero.webp'):
+            webp = media_dir / webp_name
+            self.assertTrue(webp.is_file(), f'Missing site/media/{webp_name}')
+            raw = webp.read_bytes()
+            self.assertTrue(raw.startswith(b'RIFF') and raw[8:12] == b'WEBP', f'{webp_name} is not valid WebP')
+            self.assertNotIn(b'EXIF', raw, f'{webp_name} contains EXIF metadata')
+        html = (SITE / 'index.html').read_text(encoding='utf-8')
+        css = (SITE / 'styles.css').read_text(encoding='utf-8')
+        js = (SITE / 'app.js').read_text(encoding='utf-8')
+        self.assertIn('id="smp-lab"', html)
+        self.assertIn('type="range"', html)
+        self.assertIn('fetchpriority="high"', html)
+        self.assertNotRegex(html, r'fetchpriority="high"[^>]*loading="lazy"')
+        self.assertIn('contentvisibilityautostatechange', js)
+        self.assertNotRegex(css, r'::-webkit-slider-[^{]*,\s*::-moz-range-')
 
 
 if __name__ == '__main__':

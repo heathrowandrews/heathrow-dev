@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="smpLoopTitle smpLoopDesc">
+  <title id="smpLoopTitle">How Slime Mold Protocol (SMP) Works</title>
+  <desc id="smpLoopDesc">Four-stage diagram showing Live Signals, Chemotaxis Ranker, 24h to 48h Check Window with 2-strike pruning, and the Human Gate.</desc>
+  <defs>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f472b6"/>
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182235" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="520" rx="16" fill="#070a10"/>
+  <rect width="1200" height="520" rx="16" fill="url(#grid)" opacity="0.65"/>
+  <rect x="1" y="1" width="1198" height="518" rx="15" fill="none" stroke="#324360" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="46" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">SLIME MOLD PROTOCOL (SMP) v1.0 · SYSTEM LOOP</text>
+  <text x="44" y="76" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="24" font-weight="700">How SMP steers AI agent teams</text>
+  <text x="1156" y="72" text-anchor="end" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Pure stdlib · Local JSON ledger · MIT</text>
+
+  <!-- Connectors between stages -->
+  <line x1="296" y1="252" x2="334" y2="252" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="572" y1="252" x2="610" y2="252" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="888" y1="252" x2="926" y2="252" stroke="#f472b6" stroke-width="2.5" marker-end="url(#arrowRose)"/>
+
+  <!-- Reinforce feedback loop -->
+  <path d="M 749 412 L 749 462 L 453 462 L 453 416" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowGreen)"/>
+  <rect x="520" y="446" width="164" height="28" rx="14" fill="#0e141f" stroke="#34d399" stroke-width="1.5"/>
+  <text x="602" y="464" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">REINFORCE &amp; RESET</text>
+
+  <!-- STAGE 1: Four Live Signals -->
+  <g transform="translate(36, 108)">
+    <rect width="260" height="304" rx="12" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">01 · LIVE SIGNALS</text>
+    <text x="20" y="54" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700">Measure four facts</text>
+
+    <rect x="18" y="74" width="224" height="48" rx="8" fill="#101c22" stroke="#34d399" stroke-width="1.5"/>
+    <circle cx="36" cy="98" r="6" fill="#34d399"/>
+    <text x="52" y="94" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Food</text>
+    <text x="52" y="112" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Verified net dollars</text>
+
+    <rect x="18" y="132" width="224" height="48" rx="8" fill="#0e1a29" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="36" cy="156" r="6" fill="#38bdf8"/>
+    <text x="52" y="152" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Scent</text>
+    <text x="52" y="170" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Real human demand</text>
+
+    <rect x="18" y="190" width="224" height="48" rx="8" fill="#211b10" stroke="#f59e0b" stroke-width="1.5"/>
+    <circle cx="36" cy="214" r="6" fill="#f59e0b"/>
+    <text x="52" y="210" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Cut (+14 boost)</text>
+    <text x="52" y="228" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Blocked near-cash vein</text>
+
+    <rect x="18" y="248" width="224" height="44" rx="8" fill="#221319" stroke="#f87171" stroke-width="1.5"/>
+    <circle cx="36" cy="270" r="6" fill="#f87171"/>
+    <text x="52" y="266" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Burn (penalty)</text>
+    <text x="52" y="284" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">$0 Food and 0 Scent</text>
+  </g>
+
+  <!-- STAGE 2: Chemotaxis Ranker -->
+  <g transform="translate(334, 108)">
+    <rect width="238" height="304" rx="12" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">02 · RANKER</text>
+    <text x="20" y="54" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700">Sort next work</text>
+
+    <rect x="18" y="76" width="202" height="52" rx="8" fill="#211b10" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="30" y="98" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">PRIORITY 1</text>
+    <text x="30" y="117" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Approved Cut + Food</text>
+
+    <rect x="18" y="140" width="202" height="52" rx="8" fill="#0e1a29" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="30" y="162" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">PRIORITY 2</text>
+    <text x="30" y="181" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Verified human Scent</text>
+
+    <rect x="18" y="204" width="202" height="44" rx="8" fill="#141c2c" stroke="#324360" stroke-width="1.5"/>
+    <text x="30" y="231" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">$0 spend gets +2.0</text>
+
+    <rect x="18" y="256" width="202" height="36" rx="8" fill="#221319" stroke="#f87171" stroke-width="1.5"/>
+    <text x="30" y="279" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">THROTTLE BURN (-1.5/h)</text>
+  </g>
+
+  <!-- STAGE 3: Check Window -->
+  <g transform="translate(610, 108)">
+    <rect width="278" height="304" rx="12" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">03 · CHECK WINDOW</text>
+    <text x="20" y="54" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700">24h to 48h probe test</text>
+
+    <rect x="18" y="76" width="242" height="58" rx="8" fill="#141c2c" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="139" y="100" text-anchor="middle" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">elapsed &gt;= window_hours?</text>
+    <text x="139" y="120" text-anchor="middle" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">One measurable target per probe</text>
+
+    <line x1="86" y1="134" x2="86" y2="162" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <line x1="192" y1="134" x2="192" y2="162" stroke="#f87171" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+    <rect x="18" y="168" width="120" height="120" rx="8" fill="#101c22" stroke="#34d399" stroke-width="1.5"/>
+    <text x="78" y="194" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">SIGNAL &gt; 0</text>
+    <text x="78" y="218" text-anchor="middle" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Food or Scent</text>
+    <text x="78" y="242" text-anchor="middle" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Reset strikes</text>
+    <text x="78" y="262" text-anchor="middle" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Keep active</text>
+
+    <rect x="148" y="168" width="112" height="120" rx="8" fill="#221319" stroke="#f87171" stroke-width="1.5"/>
+    <text x="204" y="194" text-anchor="middle" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">$0 / 0</text>
+    <text x="204" y="218" text-anchor="middle" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">+1 strike</text>
+    <text x="204" y="242" text-anchor="middle" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">2 strikes =</text>
+    <text x="204" y="262" text-anchor="middle" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">PRUNED</text>
+  </g>
+
+  <!-- STAGE 4: Human Gate -->
+  <g transform="translate(926, 108)">
+    <rect width="238" height="304" rx="12" fill="#171019" stroke="#f472b6" stroke-width="2"/>
+    <text x="20" y="30" fill="#f472b6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">04 · HUMAN GATE</text>
+    <text x="20" y="54" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700">Always wait for yes</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#eef4fc">
+      <rect x="18" y="76" width="202" height="36" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="32" y="99">Money and paid ads</text>
+
+      <rect x="18" y="120" width="202" height="36" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="32" y="143">Public launches</text>
+
+      <rect x="18" y="164" width="202" height="36" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="32" y="187">External messages</text>
+
+      <rect x="18" y="208" width="202" height="36" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="32" y="231">Permanent deletes</text>
+
+      <rect x="18" y="252" width="202" height="36" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="32" y="275">Access and keys</text>
+    </g>
+  </g>
+</svg>

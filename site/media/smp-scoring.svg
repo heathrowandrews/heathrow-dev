@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="smpScoreTitle smpScoreDesc">
+  <title id="smpScoreTitle">Live Nutrient Pulse: Chemotaxis Ranking and 2-Strike Prune</title>
+  <desc id="smpScoreDesc">Horizontal bar chart comparing four sample veins from python3 smp.py demo: food-kit, cut-link, scent-clip, and pruned burn-idle.</desc>
+  <defs>
+    <pattern id="scoreGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182235" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="440" rx="16" fill="#070a10"/>
+  <rect width="1200" height="440" rx="16" fill="url(#scoreGrid)" opacity="0.6"/>
+  <rect x="1" y="1" width="1198" height="438" rx="15" fill="none" stroke="#324360" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="44" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">PYTHON3 SMP.PY DEMO · SAMPLE OUTPUT</text>
+  <text x="44" y="74" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="23" font-weight="700">Live Nutrient Pulse: Chemotaxis Ranking</text>
+
+  <!-- Summary pill row -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">
+    <rect x="44" y="92" width="142" height="30" rx="6" fill="#101c22" stroke="#34d399" stroke-width="1.2"/>
+    <text x="115" y="111" text-anchor="middle" fill="#34d399">Food: $98.00</text>
+
+    <rect x="198" y="92" width="128" height="30" rx="6" fill="#0e1a29" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="262" y="111" text-anchor="middle" fill="#38bdf8">Scent: 77</text>
+
+    <rect x="338" y="92" width="184" height="30" rx="6" fill="#211b10" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="430" y="111" text-anchor="middle" fill="#f59e0b">Top Cut: cut-link</text>
+
+    <rect x="534" y="92" width="124" height="30" rx="6" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+    <text x="596" y="111" text-anchor="middle" fill="#9bb0ca">Burn: 0.0h</text>
+
+    <rect x="670" y="92" width="132" height="30" rx="6" fill="#221319" stroke="#f87171" stroke-width="1.2"/>
+    <text x="736" y="111" text-anchor="middle" fill="#f87171">Pruned: 1</text>
+
+    <rect x="814" y="92" width="142" height="30" rx="6" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+    <text x="885" y="111" text-anchor="middle" fill="#eef4fc">Spend: $0.00</text>
+  </g>
+
+  <!-- Row 1: food-kit -->
+  <g transform="translate(44, 150)">
+    <rect width="1112" height="58" rx="10" fill="#0e141f" stroke="#324360" stroke-width="1.2"/>
+    <text x="20" y="26" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">food-kit</text>
+    <text x="20" y="45" fill="#9bb0ca" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12">Refresh top guide listing</text>
+
+    <rect x="275" y="18" width="520" height="22" rx="6" fill="#141c2c"/>
+    <rect x="275" y="18" width="520" height="22" rx="6" fill="#34d399"/>
+
+    <text x="820" y="27" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">$98 Food · 40 Scent</text>
+    <text x="820" y="45" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0 strikes · active</text>
+    <text x="1090" y="36" text-anchor="end" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">+30.50</text>
+  </g>
+
+  <!-- Row 2: cut-link -->
+  <g transform="translate(44, 218)">
+    <rect width="1112" height="58" rx="10" fill="#0e141f" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="20" y="26" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">cut-link</text>
+    <text x="20" y="45" fill="#9bb0ca" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12">Heal broken checkout link</text>
+
+    <rect x="275" y="18" width="520" height="22" rx="6" fill="#141c2c"/>
+    <rect x="275" y="18" width="310" height="22" rx="6" fill="#f59e0b"/>
+
+    <text x="820" y="27" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">HEAL FIRST · +14 Cut</text>
+    <text x="820" y="45" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">22 Scent · 0 strikes</text>
+    <text x="1090" y="36" text-anchor="end" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">+18.20</text>
+  </g>
+
+  <!-- Row 3: scent-clip -->
+  <g transform="translate(44, 286)">
+    <rect width="1112" height="58" rx="10" fill="#0e141f" stroke="#324360" stroke-width="1.2"/>
+    <text x="20" y="26" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">scent-clip</text>
+    <text x="20" y="45" fill="#9bb0ca" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12">Short explainer video hook</text>
+
+    <rect x="275" y="18" width="520" height="22" rx="6" fill="#141c2c"/>
+    <rect x="275" y="18" width="60" height="22" rx="6" fill="#38bdf8"/>
+
+    <text x="820" y="27" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">$0 Food · 15 Scent</text>
+    <text x="820" y="45" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0 strikes · active</text>
+    <text x="1090" y="36" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">+3.50</text>
+  </g>
+
+  <!-- Row 4: burn-idle -->
+  <g transform="translate(44, 354)">
+    <rect width="1112" height="58" rx="10" fill="#181116" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="20" y="26" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">burn-idle</text>
+    <text x="20" y="45" fill="#9bb0ca" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12">Internal color tweak (stopped)</text>
+
+    <rect x="275" y="18" width="520" height="22" rx="6" fill="#1f1419"/>
+    <line x1="275" y1="29" x2="795" y2="29" stroke="#f87171" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="535" y="33" text-anchor="middle" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">RETRACTED · 2 STRIKES AT 50H</text>
+
+    <text x="820" y="27" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">PRUNED</text>
+    <text x="820" y="45" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">$0 Food · 0 Scent</text>
+    <text x="1090" y="36" text-anchor="end" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">-999.00</text>
+  </g>
+</svg>

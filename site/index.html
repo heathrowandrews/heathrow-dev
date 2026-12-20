@@ -39,10 +39,11 @@
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="#signal" data-go="signal" aria-current="page">01 Signal</a></li>
           <li><a href="#ecosystem" data-go="ecosystem">02 Ecosystem</a></li>
-          <li><a href="#soil-lab" data-go="soil-lab">03 Soil Lab</a></li>
-          <li><a href="#open-source" data-go="open-source">04 Open Source</a></li>
-          <li><a href="#process" data-go="process">05 Process</a></li>
-          <li><a href="#connect" data-go="connect">06 Connect</a></li>
+          <li><a href="#smp-lab" data-go="smp-lab">03 SMP Lab</a></li>
+          <li><a href="#soil-lab" data-go="soil-lab">04 Soil Lab</a></li>
+          <li><a href="#open-source" data-go="open-source">05 Open Source</a></li>
+          <li><a href="#process" data-go="process">06 Process</a></li>
+          <li><a href="#connect" data-go="connect">07 Connect</a></li>
         </ul>
       </nav>
 
@@ -69,7 +70,8 @@
             Every risky step stops at a clear human gate.
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" type="button" data-go="ecosystem">Explore Ecosystem</button>
+            <button class="btn btn-primary" type="button" data-go="smp-lab">Try SMP Lab</button>
+            <button class="btn btn-secondary" type="button" data-go="ecosystem">Explore Ecosystem</button>
             <button class="btn btn-secondary" type="button" data-go="soil-lab">Try Soil Lab</button>
             <a class="btn btn-ghost" href="https://github.com/heathrowandrews" target="_blank" rel="noopener">GitHub</a>
           </div>
@@ -96,10 +98,16 @@
         <div class="orbital-panel" aria-label="Interactive ecosystem constellation">
           <div class="orbital-head">
             <span class="mono-label">SYSTEM CONSTELLATION</span>
-            <span class="mono-badge" id="orbitalHint">Select a node</span>
+            <div class="view-switch" role="group" aria-label="Signal panel view">
+              <button type="button" class="seg-btn seg-xs active" data-view-group="signal" data-view="live">Live Map</button>
+              <button type="button" class="seg-btn seg-xs" data-view-group="signal" data-view="diagram">Architecture</button>
+            </div>
           </div>
-          <div class="canvas-wrap">
-            <canvas id="orbitalCanvas" width="520" height="420" aria-label="Interactive map of Owner's Desk, Soil MCP, Slime Mold (SMP), Usage HUD, Work Copies, and Human Gate"></canvas>
+          <div data-view-panel="signal:live">
+            <div class="canvas-wrap" id="orbCanvasWrap">
+              <img src="media/smp-hero.webp" alt="Slime Mold Protocol bio-luminescent nutrient veins artwork" width="1200" height="675" fetchpriority="high" class="orb-backdrop">
+              <canvas id="orbitalCanvas" width="520" height="420" aria-label="Interactive map of Owner's Desk, Soil MCP, Slime Mold (SMP), Usage HUD, Work Copies, and Human Gate"></canvas>
+            </div>
             <div class="orbital-nodes" role="group" aria-label="Constellation shortcuts">
               <button type="button" class="orb-chip" data-node="desk">Owner's Desk</button>
               <button type="button" class="orb-chip" data-node="soil">Soil MCP</button>
@@ -108,11 +116,14 @@
               <button type="button" class="orb-chip" data-node="copy">Work Copies</button>
               <button type="button" class="orb-chip chip-gate" data-node="gate">Human Gate</button>
             </div>
+            <div class="orbital-detail" id="orbitalDetail">
+              <b id="orbTitle">Owner's Desk</b>
+              <p id="orbDesc">Local XP-style control plane with an approval inbox, notes, and framed agent workspaces.</p>
+              <button class="text-link" type="button" id="orbJump" data-go="open-source">Inspect repo →</button>
+            </div>
           </div>
-          <div class="orbital-detail" id="orbitalDetail">
-            <b id="orbTitle">Owner's Desk</b>
-            <p id="orbDesc">Local XP-style control plane with an approval inbox, notes, and framed agent workspaces.</p>
-            <button class="text-link" type="button" id="orbJump" data-go="open-source">Inspect repo →</button>
+          <div class="diagram-panel" data-view-panel="signal:diagram" hidden>
+            <img src="media/ecosystem-architecture.svg" alt="How the local-first AI stack works" width="1200" height="520" fetchpriority="low" loading="lazy" class="diagram-img">
           </div>
         </div>
       </div>
@@ -126,7 +137,11 @@
             <p class="eyebrow">Architecture · Live Flow</p>
             <h2 id="eco-heading" tabindex="-1" class="channel-title">How the ecosystem runs</h2>
           </div>
-          <div class="sim-controls" role="group" aria-label="Job simulation scenario">
+          <div class="sim-controls" role="group" aria-label="Ecosystem view and simulation">
+            <div class="view-switch" role="group" aria-label="Ecosystem view mode">
+              <button type="button" class="seg-btn seg-xs active" data-view-group="eco" data-view="live">Interactive Flow</button>
+              <button type="button" class="seg-btn seg-xs" data-view-group="eco" data-view="diagram">Stack Diagram</button>
+            </div>
             <button type="button" class="seg-btn active" data-sim="fix">Safe bug fix</button>
             <button type="button" class="seg-btn" data-sim="smp">Slime Mold (SMP)</button>
             <button type="button" class="seg-btn" data-sim="launch">Public launch</button>
@@ -135,7 +150,7 @@
           </div>
         </div>
 
-        <div class="eco-grid">
+        <div class="eco-grid" data-view-panel="eco:live">
           <div class="eco-map-card">
             <svg id="ecoSvg" class="eco-svg" viewBox="0 0 820 340" role="img" aria-label="Interactive architecture flow diagram">
               <defs>
@@ -217,11 +232,98 @@
             </div>
           </aside>
         </div>
+
+        <div class="diagram-card" data-view-panel="eco:diagram" hidden>
+          <img src="media/ecosystem-architecture.svg" alt="How the local-first AI stack works" width="1200" height="520" fetchpriority="low" loading="lazy" class="diagram-img">
+        </div>
       </div>
     </section>
 
-    <!-- 03 SOIL LAB -->
-    <section class="channel" id="soil-lab" data-channel="soil-lab" data-index="2" hidden aria-labelledby="soil-heading">
+    <!-- 03 SMP LAB -->
+    <section class="channel" id="smp-lab" data-channel="smp-lab" data-index="2" hidden aria-labelledby="smp-heading">
+      <div class="channel-inner">
+        <div class="channel-head">
+          <div>
+            <p class="eyebrow">Interactive Sandbox · Slime Mold Protocol</p>
+            <h2 id="smp-heading" tabindex="-1" class="channel-title">Try SMP in your browser</h2>
+          </div>
+          <div class="sim-controls">
+            <div class="view-switch" role="group" aria-label="SMP Lab view">
+              <button type="button" class="seg-btn seg-xs active" data-view-group="smp" data-view="live">Live Lab</button>
+              <button type="button" class="seg-btn seg-xs" data-view-group="smp" data-view="loop">Loop Diagram</button>
+              <button type="button" class="seg-btn seg-xs" data-view-group="smp" data-view="scoring">Scoring Chart</button>
+            </div>
+            <button type="button" class="seg-btn seg-xs" data-smp-preset="cut">Heal Cut First</button>
+            <button type="button" class="seg-btn seg-xs" data-smp-preset="food">Chase Real Food</button>
+            <button type="button" class="seg-btn seg-xs" data-smp-preset="prune">2-Strike Prune</button>
+          </div>
+        </div>
+
+        <div class="smp-grid" data-view-panel="smp:live">
+          <div class="smp-panel">
+            <div class="panel-header">
+              <span class="mono-label">CHEMOTAXIS NETWORK</span>
+              <span class="mono-badge" id="smpTopCut">Top Cut: cut-link</span>
+            </div>
+            <div class="smp-canvas-wrap" id="smpCanvasWrap">
+              <canvas id="smpCanvas" width="560" height="320" aria-label="Interactive Slime Mold Protocol network showing Food, Scent, Cut, and pruned Burn veins"></canvas>
+            </div>
+            <div class="smp-pulse-list" id="smpPulseList" aria-live="polite"></div>
+          </div>
+
+          <div class="smp-panel smp-control-panel">
+            <div class="panel-header">
+              <span class="mono-label">TUNE SELECTED VEIN</span>
+              <span class="mono-badge" id="smpStateBadge">cut</span>
+            </div>
+            <div class="smp-vein-chips" role="group" aria-label="Select SMP vein" id="smpVeinChips"></div>
+            <div class="smp-sliders">
+              <label class="slider-field" for="smpFood">
+                <span class="slider-row"><b>Food (net $)</b><span id="smpFoodOut">$0</span></span>
+                <input id="smpFood" type="range" min="0" max="500" step="5" value="0">
+              </label>
+              <label class="slider-field" for="smpScent">
+                <span class="slider-row"><b>Scent (human demand)</b><span id="smpScentOut">22</span></span>
+                <input id="smpScent" type="range" min="0" max="100" step="1" value="22">
+              </label>
+              <label class="slider-field" for="smpElapsed">
+                <span class="slider-row"><b>Elapsed window (hours)</b><span id="smpElapsedOut">8h / 48h</span></span>
+                <input id="smpElapsed" type="range" min="0" max="72" step="1" value="8">
+              </label>
+              <label class="smp-check">
+                <input id="smpCutToggle" type="checkbox" checked>
+                <span>Approved Cut (+14.0 priority boost)</span>
+              </label>
+            </div>
+            <div class="soil-form-actions smp-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="smpCheckBtn">Run 48h Check</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="smpResetBtn">Reset</button>
+            </div>
+            <div class="soil-result" id="smpStatusLog" role="status" aria-live="polite">
+              Move sliders or run a 48h check to watch chemotaxis ranking and 2-strike pruning live.
+            </div>
+            <div class="quickstart-box">
+              <span class="mono-label">RUN REAL SMP LOCALLY</span>
+              <div class="code-line">
+                <code id="smpCmd">git clone https://github.com/heathrowandrews/slime-mold-protocol.git &amp;&amp; python3 slime-mold-protocol/smp.py demo</code>
+                <button type="button" class="copy-btn" data-copy-target="smpCmd">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagram-card" data-view-panel="smp:loop" hidden>
+          <img src="media/smp-loop.svg" alt="How Slime Mold Protocol works: Live Signals, Ranker, 24h to 48h Check Window, and Human Gate" width="1200" height="520" fetchpriority="low" loading="lazy" class="diagram-img">
+        </div>
+
+        <div class="diagram-card" data-view-panel="smp:scoring" hidden>
+          <img src="media/smp-scoring.svg" alt="Live Nutrient Pulse scoring chart comparing food-kit, cut-link, scent-clip, and pruned burn-idle" width="1200" height="440" fetchpriority="low" loading="lazy" class="diagram-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 SOIL LAB -->
+    <section class="channel" id="soil-lab" data-channel="soil-lab" data-index="3" hidden aria-labelledby="soil-heading">
       <div class="channel-inner">
         <div class="channel-head">
           <div>
@@ -229,6 +331,10 @@
             <h2 id="soil-heading" tabindex="-1" class="channel-title">Try Soil in your browser</h2>
           </div>
           <div class="soil-meta-bar">
+            <div class="view-switch" role="group" aria-label="Soil Lab view">
+              <button type="button" class="seg-btn seg-xs active" data-view-group="soil" data-view="live">Live Sandbox</button>
+              <button type="button" class="seg-btn seg-xs" data-view-group="soil" data-view="diagram">Soil Diagram</button>
+            </div>
             <div class="role-switch" role="group" aria-label="Active seat role">
               <button type="button" class="seg-btn active" data-role="collaborator">Collaborator</button>
               <button type="button" class="seg-btn" data-role="reader">Reader</button>
@@ -240,7 +346,7 @@
           </div>
         </div>
 
-        <div class="soil-grid">
+        <div class="soil-grid" data-view-panel="soil:live">
           <div class="soil-panel">
             <div class="soil-search-row">
               <label for="soilQuery" class="sr-only">Search sample memories</label>
@@ -296,11 +402,15 @@
             </div>
           </div>
         </div>
+
+        <div class="diagram-card" data-view-panel="soil:diagram" hidden>
+          <img src="media/soil-architecture.svg" alt="How Soil MCP works: seats, loopback transport, gatekeepers, SQLite WAL with BM25, and web inspector" width="1200" height="460" fetchpriority="low" loading="lazy" class="diagram-img">
+        </div>
       </div>
     </section>
 
-    <!-- 04 OPEN SOURCE -->
-    <section class="channel" id="open-source" data-channel="open-source" data-index="3" hidden aria-labelledby="oss-heading">
+    <!-- 05 OPEN SOURCE -->
+    <section class="channel" id="open-source" data-channel="open-source" data-index="4" hidden aria-labelledby="oss-heading">
       <div class="channel-inner">
         <div class="channel-head">
           <div>
@@ -332,8 +442,8 @@
       </div>
     </section>
 
-    <!-- 05 PROCESS -->
-    <section class="channel" id="process" data-channel="process" data-index="4" hidden aria-labelledby="proc-heading">
+    <!-- 06 PROCESS -->
+    <section class="channel" id="process" data-channel="process" data-index="5" hidden aria-labelledby="proc-heading">
       <div class="channel-inner">
         <div class="channel-head">
           <div>
@@ -363,8 +473,8 @@
       </div>
     </section>
 
-    <!-- 06 CONNECT -->
-    <section class="channel" id="connect" data-channel="connect" data-index="5" hidden aria-labelledby="conn-heading">
+    <!-- 07 CONNECT -->
+    <section class="channel" id="connect" data-channel="connect" data-index="6" hidden aria-labelledby="conn-heading">
       <div class="channel-inner connect-layout">
         <div class="connect-hero">
           <p class="eyebrow">Unified Presence</p>
@@ -412,13 +522,14 @@
     <div class="channel-dots" role="group" aria-label="Jump to channel">
       <button type="button" class="dot-btn" data-go="signal" aria-label="Signal" aria-current="step"></button>
       <button type="button" class="dot-btn" data-go="ecosystem" aria-label="Ecosystem"></button>
+      <button type="button" class="dot-btn" data-go="smp-lab" aria-label="SMP Lab"></button>
       <button type="button" class="dot-btn" data-go="soil-lab" aria-label="Soil Lab"></button>
       <button type="button" class="dot-btn" data-go="open-source" aria-label="Open Source"></button>
       <button type="button" class="dot-btn" data-go="process" aria-label="Process"></button>
       <button type="button" class="dot-btn" data-go="connect" aria-label="Connect"></button>
     </div>
     <div class="telemetry-right">
-      <span>Keys: Left, Right, or 1 to 6</span>
+      <span>Keys: Left, Right, or 1 to 7</span>
     </div>
   </footer>
 
@@ -431,6 +542,7 @@
       </form>
     </div>
     <div class="dialog-body">
+      <img id="repoDialogImg" src="media/smp-hero.webp" alt="" width="600" height="338" fetchpriority="low" class="repo-dialog-img">
       <p id="repoDialogDesc"></p>
       <div class="inspector-meta" id="repoDialogMeta"></div>
       <div class="quickstart-box">
