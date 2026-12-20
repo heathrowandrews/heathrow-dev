@@ -6,7 +6,7 @@
   <meta name="description" content="Heathrow Andrews builds local-first AI agent infrastructure, desktop control planes, and open-source developer tools in Portland, Oregon.">
   <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="Heathrow Andrews | Local-First AI Systems">
-  <meta property="og:description" content="Interactive six-channel portfolio and open-source showcase: Owner's Desk, Soil MCP, Usage HUD, and cc-tools.">
+  <meta property="og:description" content="Interactive six-channel portfolio and open-source showcase: Slime Mold Protocol (SMP), Owner's Desk, Soil MCP, Usage HUD, and cc-tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heathrowandrews.dev">
   <title>Heathrow Andrews | Local-First AI Systems</title>
@@ -65,7 +65,7 @@
             <span class="accent-text">AI systems you own.</span>
           </h1>
           <p class="hero-lead">
-            I design local-first agent desktops, sourced SQLite memory servers, and open-source control tools.
+            I design local-first agent desktops, sourced SQLite memory servers, and Slime Mold Protocol (SMP) steering tools.
             Every risky step stops at a clear human gate.
           </p>
           <div class="hero-actions">
@@ -75,7 +75,7 @@
           </div>
           <div class="stat-grid" aria-label="Ecosystem summary">
             <div class="stat-card">
-              <span class="stat-val">5</span>
+              <span class="stat-val">6</span>
               <span class="stat-label">Public repos</span>
             </div>
             <div class="stat-card">
@@ -99,10 +99,11 @@
             <span class="mono-badge" id="orbitalHint">Select a node</span>
           </div>
           <div class="canvas-wrap">
-            <canvas id="orbitalCanvas" width="520" height="420" aria-label="Interactive map of Owner's Desk, Soil MCP, Usage HUD, Work Copies, and Human Gate"></canvas>
+            <canvas id="orbitalCanvas" width="520" height="420" aria-label="Interactive map of Owner's Desk, Soil MCP, Slime Mold (SMP), Usage HUD, Work Copies, and Human Gate"></canvas>
             <div class="orbital-nodes" role="group" aria-label="Constellation shortcuts">
               <button type="button" class="orb-chip" data-node="desk">Owner's Desk</button>
               <button type="button" class="orb-chip" data-node="soil">Soil MCP</button>
+              <button type="button" class="orb-chip" data-node="smp">Slime Mold (SMP)</button>
               <button type="button" class="orb-chip" data-node="hud">Usage HUD</button>
               <button type="button" class="orb-chip" data-node="copy">Work Copies</button>
               <button type="button" class="orb-chip chip-gate" data-node="gate">Human Gate</button>
@@ -127,6 +128,7 @@
           </div>
           <div class="sim-controls" role="group" aria-label="Job simulation scenario">
             <button type="button" class="seg-btn active" data-sim="fix">Safe bug fix</button>
+            <button type="button" class="seg-btn" data-sim="smp">Slime Mold (SMP)</button>
             <button type="button" class="seg-btn" data-sim="launch">Public launch</button>
             <button type="button" class="seg-btn" data-sim="secret">Secret attempt</button>
             <button type="button" class="btn btn-primary btn-sm" id="runSimBtn">Run simulation</button>
@@ -306,7 +308,7 @@
             <h2 id="oss-heading" tabindex="-1" class="channel-title">Open-source ecosystem</h2>
           </div>
           <div class="tab-bar" role="tablist" aria-label="Repository categories">
-            <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" data-cat="all">All (5)</button>
+            <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" data-cat="all">All (6)</button>
             <button type="button" role="tab" id="tab-infra" aria-selected="false" tabindex="-1" data-cat="infra">Agent Infra</button>
             <button type="button" role="tab" id="tab-desktop" aria-selected="false" tabindex="-1" data-cat="desktop">Desktop Apps</button>
             <button type="button" role="tab" id="tab-cli" aria-selected="false" tabindex="-1" data-cat="cli">CLI Tools</button>

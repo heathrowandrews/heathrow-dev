@@ -85,6 +85,14 @@ class SiteTests(unittest.TestCase):
                 hits.append(str(path.relative_to(ROOT)))
         self.assertEqual(hits, [], 'Found em dashes in: ' + ', '.join(hits))
 
+    def test_smp_featured_on_site(self):
+        js = (SITE / 'app.js').read_text(encoding='utf-8')
+        llms = (SITE / 'llms.txt').read_text(encoding='utf-8')
+        self.assertIn('slime-mold-protocol', js)
+        self.assertIn('Slime Mold', js)
+        self.assertIn('slime-mold-protocol', llms)
+        self.assertIn('Slime Mold', llms)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -27,7 +27,13 @@
       title: 'Usage HUD',
       desc: 'Native macOS menu-bar meters for tracking AI usage limits and active pools.',
       target: 'open-source',
-      x: 0.28, y: 0.72, color: 'cyan',
+      x: 0.2, y: 0.72, color: 'cyan',
+    },
+    smp: {
+      title: 'Slime Mold (SMP)',
+      desc: 'Chemotaxis steering for agent teams: follow Food and Scent, heal Cuts first, prune Burn after 2 strikes.',
+      target: 'open-source',
+      x: 0.5, y: 0.8, color: 'cyan',
     },
     copy: {
       title: 'Work Copies',
@@ -39,7 +45,7 @@
       title: 'Human Gate',
       desc: 'Public words, money, deletes, and access changes stop here for explicit approval.',
       target: 'ecosystem',
-      x: 0.7, y: 0.74, color: 'rose',
+      x: 0.8, y: 0.72, color: 'rose',
     },
   };
 
@@ -95,6 +101,19 @@
   };
 
   const REPOS = [
+    {
+      name: 'slime-mold-protocol',
+      cat: 'infra',
+      tag: 'MIT · Python + Spec',
+      desc: 'Chemotaxis steering for AI agent teams: follow Food and Scent, heal Cuts first, and prune Burn after 2 strikes.',
+      url: 'https://github.com/heathrowandrews/slime-mold-protocol',
+      clone: 'git clone https://github.com/heathrowandrews/slime-mold-protocol.git',
+      points: [
+        'Scores live Food, Scent, Cut, and Burn signals with zero packages',
+        'Enforces 24h to 48h probe check windows and 2-strike pruning',
+        'Includes the SMP v1.0 specification and a 60-second CLI demo',
+      ],
+    },
     {
       name: 'owners-desk',
       cat: 'desktop',
@@ -185,7 +204,7 @@
       kicker: 'STEP 04 · DEPENDENCIES',
       title: 'Open source first, stdlib core',
       copy: 'Use trusted open-source projects before inventing from scratch. Keep core tools on the Python standard library so anyone can audit and run them offline.',
-      metrics: [['MIT', 'Core license'], ['0', 'Required pip pkgs'], ['100%', 'Offline ready'], ['5', 'Public repos']],
+      metrics: [['MIT', 'Core license'], ['0', 'Required pip pkgs'], ['100%', 'Offline ready'], ['6', 'Public repos']],
     },
     {
       kicker: 'STEP 05 · SAFETY',
@@ -420,7 +439,7 @@
     }
 
     // Links to center & peers
-    const edges = [['desk', 'soil'], ['soil', 'copy'], ['copy', 'gate'], ['desk', 'hud'], ['desk', 'gate']];
+    const edges = [['desk', 'soil'], ['soil', 'copy'], ['copy', 'gate'], ['desk', 'hud'], ['desk', 'gate'], ['smp', 'desk'], ['smp', 'soil']];
     for (const [a, b] of edges) {
       const pa = pts[a];
       const pb = pts[b];
@@ -572,6 +591,14 @@
         { node: 'copy', edge: 'edge-soil-copy', x: 455, y: 120, cls: 'lit', msg: 'Built fix inside isolated work copy.' },
         { node: 'tests', edge: 'edge-copy-test', x: 650, y: 120, cls: 'lit', msg: 'Automated tests and visual checks passed.' },
         { node: 'ship', edge: 'edge-gate-ship', x: 395, y: 250, cls: 'lit', pill: 'Shipped', pillCls: 'pill-ok', msg: 'Safe reversible fix shipped and logged.' },
+      ],
+      smp: [
+        { node: 'request', edge: null, x: 85, y: 120, cls: 'lit', msg: 'SMP scored approved Cut vein with high human Scent.' },
+        { node: 'soil', edge: 'edge-req-soil', x: 270, y: 120, cls: 'lit', msg: 'Checked Soil for prior 2-strike prunes and lessons.' },
+        { node: 'copy', edge: 'edge-soil-copy', x: 455, y: 120, cls: 'lit', msg: 'Built zero-spend probe inside isolated work copy.' },
+        { node: 'tests', edge: 'edge-copy-test', x: 650, y: 120, cls: 'lit', msg: 'Tests and 24h to 48h check window verified.' },
+        { node: 'gate', edge: 'edge-test-gate', x: 650, y: 250, cls: 'lit-gate', msg: 'Checked Human Gate before any external action.' },
+        { node: 'ship', edge: 'edge-gate-ship', x: 395, y: 250, cls: 'lit', pill: 'Food + Scent', pillCls: 'pill-ok', msg: 'Probe shipped. Nutrient Pulse tracks real Food and Scent.' },
       ],
       launch: [
         { node: 'request', edge: null, x: 85, y: 120, cls: 'lit', msg: 'Public launch request opened.' },
@@ -858,11 +885,13 @@
     logTerm(raw, true);
     const [cmd, arg] = raw.toLowerCase().split(/\s+/);
     if (cmd === 'help') {
-      logTerm('Commands: <b>whoami</b>, <b>repos</b>, <b>soil</b>, <b>desk</b>, <b>theme</b>, <b>go &lt;channel&gt;</b>, <b>clear</b>');
+      logTerm('Commands: <b>whoami</b>, <b>repos</b>, <b>smp</b>, <b>soil</b>, <b>desk</b>, <b>theme</b>, <b>go &lt;channel&gt;</b>, <b>clear</b>');
     } else if (cmd === 'whoami') {
       logTerm('Heathrow Andrews · Portland, Oregon · Local-first AI systems builder.');
     } else if (cmd === 'repos') {
       logTerm(REPOS.map((r) => `${r.name}: ${r.url}`).join('\n'));
+    } else if (cmd === 'smp') {
+      logTerm('Slime Mold Protocol (SMP): chemotaxis steering for agent teams (Food, Scent, Cut, Burn). Run: python3 smp.py demo');
     } else if (cmd === 'soil') {
       logTerm('Soil: MIT-licensed local SQLite MCP memory server. Run: python3 soil.py demo');
     } else if (cmd === 'desk') {

@@ -1,6 +1,6 @@
 # heathrowandrews.dev
 
-Interactive, zero-dependency coding portfolio and open-source ecosystem showcase for Heathrow Andrews.
+Interactive, zero-dependency coding portfolio and open-source ecosystem showcase for Heathrow Andrews, featuring Slime Mold Protocol (SMP), Owner's Desk, Soil MCP, Usage HUD, and cc-tools.
 
 ## Preview locally
 
@@ -21,7 +21,7 @@ python3 -B -m unittest discover -s tests -v
 1. **Signal:** overview and interactive orbital ecosystem canvas.
 2. **Ecosystem:** clickable architecture map with live job simulation.
 3. **Soil Lab:** in-browser MCP memory sandbox with BM25 search and secret guard.
-4. **Open Source:** tabbed catalog of public MIT repositories.
+4. **Open Source:** tabbed catalog of public MIT repositories, led by [Slime Mold Protocol (SMP)](https://github.com/heathrowandrews/slime-mold-protocol).
 5. **Process:** 5-stop engineering discipline rail.
 6. **Connect:** unified links and interactive command terminal.
 

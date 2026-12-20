@@ -5,6 +5,7 @@
 Heathrow Andrews builds local-first systems, desktop control planes, and open-source developer tools in Portland, Oregon.
 
 ## Public Repositories
+- [Slime Mold Protocol (SMP)](https://github.com/heathrowandrews/slime-mold-protocol): Local-first chemotaxis steering for AI agent teams using Food, Scent, Cut, and Burn signals. Pure Python standard library, MIT license.
 - [Owner's Desk](https://github.com/heathrowandrews/owners-desk): Local XP-style desktop and approval inbox for AI agents. Pure Python standard library, MIT license.
 - [Soil](https://github.com/heathrowandrews/soil): Local-first, sourced SQLite memory server over MCP with BM25 search, hashed tokens, secret guard, and revision history. MIT license.
 - [Usage HUD](https://github.com/Thalia-Bloom/usage-hud): macOS menu-bar meters for AI usage pools and limits.
