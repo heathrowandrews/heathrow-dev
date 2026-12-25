@@ -117,6 +117,14 @@ class SiteTests(unittest.TestCase):
         self.assertIn('contentvisibilityautostatechange', js)
         self.assertNotRegex(css, r'::-webkit-slider-[^{]*,\s*::-moz-range-')
 
+    def test_desk_look_comes_first_and_a_direct_link_starts_last(self):
+        css = (SITE / 'styles.css').read_text(encoding='utf-8')
+        first = css[css.index(':root {'):css.index('}')]
+        for color in ('--surface: #f4f1e6', '--ink: #1c1f26', '--cyan: #1f5fbf'):
+            self.assertIn(color, first)
+        js = (SITE / 'app.js').read_text(encoding='utf-8')
+        self.assertGreater(js.index('const initialHash'), js.index('let smpVeins'))
+
 
 if __name__ == '__main__':
     unittest.main()

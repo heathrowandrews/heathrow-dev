@@ -1,5 +1,30 @@
 /* heathrowandrews.dev: zero-dependency futuristic systems studio */
 :root {
+  /* the Desk look, the same as heathrowandrews.com */
+  --bg: #d9ebf8;
+  --surface: #f4f1e6;
+  --surface-2: #e6e1d0;
+  --line: #c9c3b0;
+  --line-strong: #8f8a78;
+  --ink: #1c1f26;
+  --soft: #4d5260;
+  --cyan: #1f5fbf;
+  --cyan-soft: rgba(31, 95, 191, .12);
+  --rose: #b5401f;
+  --rose-soft: rgba(181, 64, 31, .12);
+  --green: #27772f;
+  --green-soft: rgba(39, 119, 47, 0.12);
+  --red: #b91c1c;
+  --red-soft: rgba(185, 28, 28, 0.1);
+  --shadow: 0 14px 40px -12px rgba(6, 28, 58, .5);
+  --font: Tahoma, Verdana, sans-serif;
+  --display: Tahoma, Verdana, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --header-h: 64px;
+  --footer-h: 50px;
+}
+
+html[data-theme="dark"] {
   --bg: #070a10;
   --surface: #0e141f;
   --surface-2: #141c2c;
@@ -16,30 +41,6 @@
   --red: #f87171;
   --red-soft: rgba(248, 113, 113, 0.14);
   --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --header-h: 64px;
-  --footer-h: 50px;
-}
-
-html[data-theme="light"] {
-  --bg: #f4f1ea;
-  --surface: #ffffff;
-  --surface-2: #ece8df;
-  --line: #d4cec2;
-  --line-strong: #a9a192;
-  --ink: #141923;
-  --soft: #4c5768;
-  --cyan: #0369a1;
-  --cyan-soft: rgba(3, 105, 161, 0.1);
-  --rose: #be185d;
-  --rose-soft: rgba(190, 24, 93, 0.1);
-  --green: #047857;
-  --green-soft: rgba(4, 120, 87, 0.1);
-  --red: #b91c1c;
-  --red-soft: rgba(185, 28, 28, 0.1);
-  --shadow: 0 18px 40px rgba(20, 25, 35, 0.1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -392,7 +393,7 @@ html[data-theme="light"] .orb-backdrop { opacity: 0.16; }
 }
 .smp-canvas-wrap {
   position: relative;
-  background: #070a10;
+  background: var(--bg);
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 320px;
 }
@@ -762,3 +763,8 @@ dialog::backdrop {
   .channel-dots { gap: 2px; }
   .dot-btn { inline-size: 24px; }
 }
+
+/* His picture is the mark on both sites. */
+.brand-mark { background: url(media/heathrow.webp) center / cover; color: transparent; border-radius: 50%; }
+/* A dark picture turns gray on a light card. */
+html:not([data-theme="dark"]) .orb-backdrop { display: none; }

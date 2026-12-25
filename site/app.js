@@ -359,11 +359,6 @@
     }
   });
 
-  const initialHash = window.location.hash.replace('#', '');
-  if (CHANNELS.some((c) => c.id === initialHash)) {
-    applyChannel(initialHash);
-  }
-
   /* ---------- Theme & motion controls ---------- */
   const themeToggle = $('themeToggle');
   const motionToggle = $('motionToggle');
@@ -765,14 +760,19 @@
     const ys = [h * 0.18, h * 0.40, h * 0.62, h * 0.84];
     const t = state.motionPaused ? 0 : ts * 0.001;
 
-    ctx.fillStyle = '#070a10';
+    const css = getComputedStyle(document.documentElement);
+    const color = (name) => css.getPropertyValue(name).trim();
+    const [ink, red, green, blue] = ['--ink', '--red', '--green', '--cyan'].map(color);
+    const amber = document.documentElement.dataset.theme === 'dark' ? '#f59e0b' : '#9a5a00';
+
+    ctx.fillStyle = color('--bg');
     ctx.fillRect(0, 0, w, h);
 
     smpVeins.forEach((v, idx) => {
       const ty = ys[idx] || cy;
       const score = scoreSmpVein(v);
       const pruned = v.state === 'pruned';
-      const tone = pruned ? '#f87171' : (v.approved_cut ? '#f59e0b' : (v.food_usd > 0 ? '#34d399' : '#38bdf8'));
+      const tone = pruned ? red : (v.approved_cut ? amber : (v.food_usd > 0 ? green : blue));
       const width = pruned ? 1.5 : Math.max(2.5, Math.min(9, 2 + Math.max(0, score) * 0.12));
       const cpX = w * 0.48;
       const cpY = (cy + ty) * 0.5 + (idx % 2 === 0 ? -16 : 16);
@@ -806,7 +806,7 @@
       ctx.globalAlpha = pruned ? 0.5 : 0.9;
       ctx.fill();
       ctx.globalAlpha = 1;
-      ctx.fillStyle = '#eef4fc';
+      ctx.fillStyle = ink;
       ctx.font = '700 11px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
@@ -819,12 +819,12 @@
     // Root hub
     ctx.beginPath();
     ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-    ctx.fillStyle = '#0e141f';
+    ctx.fillStyle = color('--surface');
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = '#38bdf8';
+    ctx.strokeStyle = blue;
     ctx.stroke();
-    ctx.fillStyle = '#eef4fc';
+    ctx.fillStyle = ink;
     ctx.font = '700 10px ui-monospace, Menlo, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1294,4 +1294,10 @@
     const direct = e.target.closest('[data-copy]');
     if (direct) copyText(direct.dataset.copy, direct);
   });
+
+  // Last, so a direct link to a lab finds each part ready.
+  const initialHash = window.location.hash.replace('#', '');
+  if (CHANNELS.some((c) => c.id === initialHash)) {
+    applyChannel(initialHash);
+  }
 })();
